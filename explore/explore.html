@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - Volunteering Website</title>
+    <link rel="stylesheet" href="explore.css">
+</head>
+
+<body>
+
+    <!-- Navigation bar -->
+    <header>
+        <div class="logo"></div>
+
+        <nav>
+            <a href="../home/home.html">Home</a>
+            <a href="../explore/explore.html">Explore</a>
+            <a href="../home/home.html#about">About us</a>
+            <a href="login.html" class="login-button">
+                Sign In/Up
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Background image and search bar -->
+        <section class="hero">
+
+            <a href="../home/home.html" class="back-button">
+                &#10094; Back
+            </a>
+
+            <form class="search-bar"
+                  action="filter.html"
+                  method="get">
+
+                <div class="search-field">
+                    <span>&#128269;</span>
+                    <input type="search"
+                           name="keyword"
+                           placeholder="Job Title, keywords or organisations">
+                </div>
+
+                <div class="location-field">
+                    <span>&#128205;</span>
+                    <input type="text"
+                           name="location"
+                           placeholder="City or Postcode">
+                </div>
+
+                <button type="submit">
+                    Find event
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- Volunteering categories -->
+        <section class="categories">
+
+            <h2>Categories</h2>
+
+            <div class="category-grid">
+
+                <a href="filter.html?category=community"
+                   class="category">
+                    <img src="images/community.jpg"
+                         alt="Community Service">
+                    <h3>Community Service</h3>
+                </a>
+
+                <a href="filter.html?category=children"
+                   class="category">
+                    <img src="images/children.jpg"
+                         alt="Children">
+                    <h3>Children</h3>
+                </a>
+
+                <a href="filter.html?category=wildlife"
+                   class="category">
+                    <img src="images/wildlife.jpg"
+                         alt="Wildlife and Animals">
+                    <h3>Wild life and Animals</h3>
+                </a>
+
+                <a href="filter.html?category=education"
+                   class="category">
+                    <img src="images/education.jpg"
+                         alt="Education and employment">
+                    <h3>Education and employment</h3>
+                </a>
+
+                <a href="filter.html?category=sports"
+                   class="category">
+                    <img src="images/sports.jpg"
+                         alt="Sports">
+                    <h3>Sports</h3>
+                </a>
+
+                <a href="filter.html?category=health"
+                   class="category">
+                    <img src="images/health.jpg"
+                         alt="Health and social care">
+                    <h3>Health and social care</h3>
+                </a>
+
+                <a href="filter.html?category=technology"
+                   class="category">
+                    <img src="images/technology.jpg"
+                         alt="Digital and Technology">
+                    <h3>Digital and Technology</h3>
+                </a>
+
+                <a href="filter.html?category=arts"
+                   class="category">
+                    <img src="images/arts.jpg"
+                         alt="Creative Arts">
+                    <h3>Creative Arts</h3>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer></footer>
+
+</body>
+</html>
