@@ -238,3 +238,107 @@ footer {
         min-height: 250px;
     }
 }
+
+/* Updated Figma design */
+
+/* Navigation bar and footer */
+
+header,
+footer {
+    background-color: #162f4d;
+    color: white;
+}
+
+/* Blue buttons */
+
+.button {
+    background-color: #365b8c;
+    color: white;
+}
+
+.button:hover {
+    background-color: #162f4d;
+}
+
+/* Sign In/Up button */
+
+.login-button {
+    background-color: white;
+    color: #162f4d;
+}
+
+/* Welcome section */
+
+.hero {
+    padding: 65px 5% 20px;
+    gap: 25px;
+}
+
+.hero-content {
+    width: 45%;
+}
+
+.hero-content h1 {
+    font-size: 32px;
+    font-style: italic;
+}
+
+.hero-image {
+    width: 52%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+}
+
+/* Volunteer experiences */
+
+.experiences {
+    padding: 20px 5% 40px;
+}
+
+.stories {
+    gap: 40px;
+}
+
+.story-image {
+    width: 45%;
+    height: 300px;
+    object-fit: cover;
+}
+
+.story-content p {
+    font-style: italic;
+    font-size: 16px;
+}
+
+.volunteer-info span {
+    color: #555555;
+}
+
+/* Footer */
+
+footer {
+    min-height: 70px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    .hero-content {
+        width: 100%;
+    }
+
+    .hero-image {
+        width: 100%;
+        height: auto;
+    }
+
+    .hero-content h1 {
+        font-size: 28px;
+    }
+
+    .story-image {
+        height: 250px;
+    }
+}
