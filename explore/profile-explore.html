@@ -1,0 +1,243 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile Based Explore</title>
+
+    <link rel="stylesheet" href="explore.css">
+    <link rel="stylesheet" href="profile-explore.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+
+        <div class="logo"></div>
+
+        <nav>
+            <a href="../home/home.html">Home</a>
+            <a href="profile-explore.html">Explore</a>
+            <a href="../home/home.html#about">About us</a>
+
+            <button class="profile-icon" type="button"
+                aria-label="User profile">
+                &#128100;
+            </button>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <!-- Banner and Search Bar -->
+        <section class="hero">
+
+            <a href="../home/home.html" class="back-button">
+                &#10094; Back
+            </a>
+
+            <form class="search-bar"
+                action="../filter/filter.html" method="get">
+
+                <div class="search-field">
+                    <span>&#128269;</span>
+                    <input type="text" name="keyword"
+                        placeholder="Job Title, keywords or organisations"
+                        aria-label="Search keywords">
+                </div>
+
+                <div class="location-field">
+                    <span>&#128205;</span>
+                    <input type="text" name="location"
+                        placeholder="City or Postcode"
+                        aria-label="Location">
+                </div>
+
+                <button type="submit">Find event</button>
+
+            </form>
+
+        </section>
+
+        <!-- Recommended Opportunities -->
+        <section class="recommendations">
+
+            <h2>Based on your interest:</h2>
+
+            <div class="recommendation-grid">
+
+                <!-- Community Litter Picker -->
+                <article class="opportunity-card">
+
+                    <img src="images/litter.jpg"
+                        alt="Community litter picking">
+
+                    <h3>Community Litter Picker</h3>
+
+                    <div class="opportunity-info">
+                        <span>Deadline: 15 December 2026</span>
+                        <span>8 spaces available</span>
+                    </div>
+
+                    <p>
+                        Join local volunteers to collect litter,
+                        protect the environment and help keep
+                        parks and streets clean.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>&#128205; Newcastle/NE</span>
+
+                        <button class="heart-button"
+                            type="button"
+                            data-id="litter"
+                            aria-label="Save Community Litter Picker"
+                            aria-pressed="false">
+                            &#9825;
+                        </button>
+                    </div>
+
+                </article>
+
+                <!-- Transport Scheme -->
+                <article class="opportunity-card">
+
+                    <img src="images/transport.jpg"
+                        alt="Community transport scheme">
+
+                    <h3>Transport Scheme</h3>
+
+                    <div class="opportunity-info">
+                        <span>Deadline: 10 January 2027</span>
+                        <span>12 spaces available</span>
+                    </div>
+
+                    <p>
+                        Help elderly and vulnerable residents
+                        travel safely to medical appointments,
+                        shops and community activities.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>&#128205; Newcastle/NE</span>
+
+                        <button class="heart-button"
+                            type="button"
+                            data-id="transport"
+                            aria-label="Save Transport Scheme"
+                            aria-pressed="false">
+                            &#9825;
+                        </button>
+                    </div>
+
+                </article>
+
+                <!-- Soup Kitchen -->
+                <article class="opportunity-card">
+
+                    <img src="images/soup.jpg"
+                        alt="Soup kitchen volunteering">
+
+                    <h3>Soup Kitchen</h3>
+
+                    <div class="opportunity-info">
+                        <span>Deadline: 20 December 2026</span>
+                        <span>5 spaces available</span>
+                    </div>
+
+                    <p>
+                        Support people in need by preparing meals,
+                        serving food and helping create a friendly,
+                        welcoming environment.
+                    </p>
+
+                    <div class="card-bottom">
+                        <span>&#128205; Newcastle/NE</span>
+
+                        <button class="heart-button"
+                            type="button"
+                            data-id="soup"
+                            aria-label="Save Soup Kitchen"
+                            aria-pressed="false">
+                            &#9825;
+                        </button>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+        <!-- Explore Categories -->
+        <section class="categories">
+
+            <h2>Explore categories:</h2>
+
+            <div class="category-grid">
+
+                <a href="../filter/filter.html?category=community"
+                    class="category">
+                    <img src="images/community.jpg" alt="Community Service">
+                    <h3>Community Service</h3>
+                </a>
+
+                <a href="../filter/filter.html?category=children"
+                    class="category">
+                    <img src="images/children.jpg" alt="Children">
+                    <h3>Children</h3>
+                </a>
+
+                <a href="../filter/filter.html?category=wildlife"
+                    class="category">
+                    <img src="images/wildlife.jpg" alt="Wildlife and Animals">
+                    <h3>Wildlife and Animals</h3>
+                </a>
+
+                <a href="../filter/filter.html?category=education"
+                    class="category">
+                    <img src="images/education.jpg" alt="Education">
+                    <h3>Education and employment</h3>
+                </a>
+
+                <a href="../filter/filter.html?category=sports"
+                    class="category">
+                    <img src="images/sports.jpg" alt="Sports">
+                    <h3>Sports</h3>
+                </a>
+
+                <a href="../filter/filter.html?category=health"
+                    class="category">
+                    <img src="images/health.jpg" alt="Health and social care">
+                    <h3>Health and social care</h3>
+                </a>
+
+                <a href="../filter/filter.html?category=technology"
+                    class="category">
+                    <img src="images/technology.jpg" alt="Technology">
+                    <h3>Digital and Technology</h3>
+                </a>
+
+                <a href="../filter/filter.html?category=arts"
+                    class="category">
+                    <img src="images/arts.jpg" alt="Creative Arts">
+                    <h3>Creative Arts</h3>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer></footer>
+
+    <script src="profile-explore.js"></script>
+    <script src="profile-explore.js"></script>
+</body>
+</html>
