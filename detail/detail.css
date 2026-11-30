@@ -51,6 +51,8 @@ nav a {
 
 main {
     padding: 30px 5%;
+    max-width: 1100px;
+    margin: 0 auto;
 }
 
 .back-button {
@@ -61,7 +63,6 @@ main {
     padding: 12px 22px;
     border-radius: 8px;
     font-weight: bold;
-    margin-bottom: 25px;
 }
 
 #not-found {
@@ -69,69 +70,253 @@ main {
     padding: 40px;
 }
 
-/* Opportunity detail */
+/* Picture (centred, like the design) */
 
-.detail {
+.detail-image {
+    display: block;
+    width: 45%;
+    min-width: 280px;
+    aspect-ratio: 16 / 10;
+    object-fit: cover;
+    margin: -20px auto 20px;
+}
+
+/* Save Opportunity and Ask a question */
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.action-button {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: white;
+    border: 1px solid #999;
+    border-radius: 4px;
+    padding: 8px 18px;
+    font-size: 15px;
+    color: #555;
+    cursor: pointer;
+}
+
+.action-button:hover {
+    border-color: #162f4d;
+    color: #162f4d;
+}
+
+.heart {
+    font-size: 26px;
+    line-height: 1;
+    color: #222;
+}
+
+.action-button.saved .heart {
+    color: #c62828;
+}
+
+.question {
+    font-size: 26px;
+    font-weight: bold;
+    color: #222;
+}
+
+/* Description + Commitment box */
+
+.info-row {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr 300px;
     gap: 40px;
     align-items: start;
-}
-
-.detail[hidden] {
-    display: none;
-}
-
-.detail img {
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    object-fit: cover;
-    border-radius: 8px;
 }
 
 .organisation {
     color: #555;
     margin: 0;
+    font-size: 14px;
 }
 
-.detail h1 {
-    font-size: 32px;
-    margin: 5px 0 15px;
+.info-text h1 {
+    font-size: 20px;
+    margin: 4px 0 10px;
 }
 
-.detail h2 {
-    font-size: 19px;
-    margin: 25px 0 8px;
-}
-
-.detail p,
-.detail li {
+.info-text p,
+.info-text li {
     font-size: 15px;
     line-height: 1.5;
+    color: #444;
 }
 
-.tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+.info-text h2 {
+    font-size: 15px;
+    margin: 20px 0 5px;
 }
 
-.tags span {
-    background-color: #ddd;
-    border-radius: 20px;
-    padding: 6px 14px;
-    font-size: 13px;
+.info-text ul {
+    margin-top: 0;
 }
 
-.detail-info {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    gap: 10px;
+/* Blue boxes from the design */
+
+.blue-box {
+    background-color: #7e9cd2;
+    color: white;
+}
+
+.commitment-box {
+    padding: 15px 20px;
+}
+
+.commitment-box h2 {
+    font-size: 16px;
+    margin: 5px 0;
+}
+
+.commitment-box ul {
+    padding-left: 20px;
+    margin: 8px 0 15px;
+}
+
+.commitment-box li {
     font-size: 14px;
-    border-top: 1px solid #ddd;
-    padding-top: 15px;
-    margin: 25px 0 20px;
+    margin-bottom: 8px;
+}
+
+.small {
+    font-size: 12px;
+    margin: 0;
+}
+
+.volunteering-type {
+    font-size: 15px;
+    margin: 25px 0;
+}
+
+/* Availability box */
+
+.availability-box {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    padding: 25px 40px 35px;
+}
+
+.availability-box h2 {
+    font-size: 17px;
+    color: #162f4d;
+    margin: 0 0 12px;
+}
+
+.availability-left .small {
+    color: #162f4d;
+    margin-top: 10px;
+}
+
+.calendar {
+    background-color: white;
+    color: #222;
+    border-radius: 12px;
+    padding: 15px;
+    max-width: 330px;
+}
+
+.calendar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+    font-size: 15px;
+}
+
+.calendar-top button {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    color: #365b8c;
+    padding: 0 8px;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-size: 12px;
+}
+
+.day-name {
+    color: #666;
+    padding: 6px 0;
+}
+
+.day {
+    padding: 8px 0;
+    border: none;
+    background: none;
+    font: inherit;
+    color: #444;
+}
+
+.other-month {
+    background-color: #f1f1f1;
+    color: #aaa;
+}
+
+.day.available {
+    background-color: #a7cee8;
+    color: #162f4d;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.day.available:hover {
+    background-color: #365b8c;
+    color: white;
+}
+
+.availability-right .spaces {
+    font-size: 28px;
+    font-weight: bold;
+    color: #162f4d;
+    margin: 0 0 5px;
+}
+
+.availability-right .small {
+    color: #162f4d;
+}
+
+.availability-right .apply-button {
+    margin-top: 45px;
+    padding: 18px 60px;
+}
+
+/* Location */
+
+.location {
+    margin-top: 25px;
+}
+
+.location p {
+    font-size: 15px;
+}
+
+#detail-map {
+    height: 280px;
+    border: 1px solid #ddd;
+}
+
+.contact {
+    display: flex;
+    gap: 80px;
+    font-size: 13px;
+    margin-top: 10px;
+}
+
+.contact a {
+    color: #365b8c;
 }
 
 /* Buttons */
@@ -140,7 +325,7 @@ main {
 .outline-button {
     display: inline-block;
     border: none;
-    border-radius: 8px;
+    border-radius: 6px;
     padding: 12px 26px;
     font-size: 16px;
     font-weight: bold;
@@ -150,7 +335,7 @@ main {
 }
 
 .apply-button {
-    background-color: #365b8c;
+    background-color: #405888;
     color: white;
 }
 
@@ -179,7 +364,7 @@ main {
     align-items: center;
     justify-content: center;
     padding: 15px;
-    z-index: 1000;
+    z-index: 2000;
 }
 
 .popup[hidden] {
@@ -198,6 +383,10 @@ main {
 .popup-box h2 {
     margin-top: 0;
     color: #162f4d;
+}
+
+.popup-box a:not(.apply-button):not(.outline-button) {
+    color: #365b8c;
 }
 
 .close-button {
@@ -255,7 +444,22 @@ footer {
         justify-content: center;
     }
 
-    .detail {
+    .detail-image {
+        width: 100%;
+        margin-top: 15px;
+    }
+
+    .info-row,
+    .availability-box {
         grid-template-columns: 1fr;
+    }
+
+    .availability-box {
+        padding: 20px;
+    }
+
+    .contact {
+        flex-direction: column;
+        gap: 0;
     }
 }
