@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved - Assist together</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+
+<body data-protected data-history="no" data-alt="saved.html">
+
+    <!-- logo and navigation links -->
+    <header>
+        <a href="home.html">
+            <img src="images/logo.jpg" class="logo" alt="Assist together">
+        </a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="home.html#about">About us</a>
+        </nav>
+    </header>
+
+    <main class="dash">
+
+        <!-- profile picture, name and log out button -->
+        <div class="dash-head">
+            <div class="avatar" aria-hidden="true" data-avatar>S</div>
+            <h1>Hi,<br><span data-user="firstName">Sam</span></h1>
+            <a href="home.html" class="button button-small" data-logout>Log out</a>
+        </div>
+
+        <!-- dashboard and saved -->
+        <nav class="tabs" aria-label="Volunteer pages">
+            <a href="dashboard-empty.html">Dashboard</a>
+            <a href="saved-empty.html" aria-current="page">Saved</a>
+        </nav>
+
+        <!-- recent saves -->
+        <h2 class="section-title">Recent saves</h2>
+        <div class="empty-state">
+            <p>You have no history of saved opportunities</p>
+            <a href="explore.html" class="button">Explore</a>
+        </div>
+
+    </main>
+
+    <!-- footer -->
+    <footer>
+        <p>&copy; 2026 Assist together.
+            All rights reserved.</p>
+
+        <p>Home | Explore | About us</p>
+    </footer>
+
+    <script src="account.js"></script>
+</body>
+</html>

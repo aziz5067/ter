@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My dashboard - Assist together</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+
+<body data-protected data-history="yes" data-alt="dashboard-empty.html">
+
+    <!-- logo and navigation links -->
+    <header>
+        <a href="home.html">
+            <img src="images/logo.jpg" class="logo" alt="Assist together">
+        </a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="home.html#about">About us</a>
+        </nav>
+    </header>
+
+    <main class="dash">
+
+        <!-- profile picture, name and log out button -->
+        <div class="dash-head">
+            <div class="avatar" aria-hidden="true" data-avatar>S</div>
+            <h1>Hi,<br><span data-user="firstName">Sam</span></h1>
+            <a href="home.html" class="button button-small" data-logout>Log out</a>
+        </div>
+
+        <!-- dashboard and saved -->
+        <nav class="tabs" aria-label="Volunteer pages">
+            <a href="dashboard.html" aria-current="page">Dashboard</a>
+            <a href="saved.html">Saved</a>
+        </nav>
+
+        <!-- details, experience and achievements -->
+        <div class="top-grid">
+
+            <div class="stack">
+                <section class="box box-details">
+                    <h2>User details</h2>
+                    <p data-user="email">sam.taylor@example.com</p>
+                </section>
+
+                <section class="box box-experience">
+                    <h2>Experience</h2>
+                    <p data-user="skills">First aid, communication, cooking</p>
+                </section>
+            </div>
+
+            <section class="box box-achievements">
+                <h2>Achievements</h2>
+                <div class="medals">
+                    <div class="medal">
+                        <div class="medal-circle medal-bronze" aria-hidden="true">1</div>
+                        Applied to 1 opportunity
+                    </div>
+                    <div class="medal">
+                        <div class="medal-circle medal-silver" aria-hidden="true">5</div>
+                        Completed 5
+                    </div>
+                    <div class="medal">
+                        <div class="medal-circle medal-locked" aria-hidden="true">Complete 10 to earn this</div>
+                        Completed 10 (locked)
+                    </div>
+                </div>
+            </section>
+
+        </div>
+
+        <!-- upcoming shifts -->
+        <h2 class="section-title">Upcoming shifts</h2>
+        <div class="shift">
+            <div class="row-item">
+                <!-- Role picture -->
+                <img class="row-thumb" src="images/opp-gardening.jpg" alt="">
+                <div class="row-text">
+                    <strong>Gardening</strong>
+                    <span class="meta">Location: NE1 2PA</span>
+                    <span class="meta">Date: 10/12/2026</span>
+                </div>
+            </div>
+
+            <!-- week calendar -->
+            <div class="shift-week">
+                <p class="month">Dec 2026</p>
+                <div class="week" role="group" aria-label="Week of 6 December 2026">
+                    <div>Sun<b>6</b></div>
+                    <div>Mon<b>7</b></div>
+                    <div>Tue<b>8</b></div>
+                    <div>Wed<b>9</b></div>
+                    <div class="on" aria-current="date">Thu<b>10</b></div>
+                    <div>Fri<b>11</b></div>
+                    <div>Sat<b>12</b></div>
+                </div>
+                <p class="time">6:15pm</p>
+            </div>
+        </div>
+
+        <!-- application status -->
+        <h2 class="section-title">Application status</h2>
+        <ul class="row-list">
+            <li class="row-item">
+                <img class="row-thumb" src="images/opp-gardening.jpg" alt="">
+                <div class="row-text">
+                    <strong>Gardening</strong>
+                    <span class="meta">Location: NE1 2PA</span>
+                    <span class="meta">Date: 10/12/2026</span>
+                </div>
+                <span class="status status-accepted">Accepted</span>
+            </li>
+            <li class="row-item">
+                <img class="row-thumb" src="images/opp-litter-picking.jpg" alt="">
+                <div class="row-text">
+                    <strong>Community litter picker</strong>
+                    <span class="meta">Location: NE1 3DY</span>
+                    <span class="meta">Date: 12/12/2026</span>
+                </div>
+                <span class="status status-pending">Pending</span>
+            </li>
+        </ul>
+
+        <!-- volunteer history -->
+        <h2 class="section-title">Your volunteer history</h2>
+        <ul class="row-list">
+            <li class="row-item">
+                <img class="row-thumb" src="images/opp-gardening.jpg" alt="">
+                <div class="row-text">
+                    <strong>Gardening</strong>
+                    <span class="meta">Location: NE1 2PA</span>
+                    <span class="meta">Date: 5/11/2026</span>
+                </div>
+            </li>
+        </ul>
+
+    </main>
+
+    <!-- footer -->
+    <footer>
+        <p>&copy; 2026 Assist together.
+            All rights reserved.</p>
+
+        <p>Home | Explore | About us</p>
+    </footer>
+
+    <script src="account.js"></script>
+</body>
+</html>
