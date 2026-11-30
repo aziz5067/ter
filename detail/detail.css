@@ -1,0 +1,261 @@
+
+/* General settings (same as the Filter page) */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+    color: #222;
+}
+
+/* Navigation bar */
+
+header {
+    background-color: #162f4d;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 30px;
+}
+
+.logo {
+    width: 90px;
+    height: 25px;
+    background-color: #ddd;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 50px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+}
+
+.login-button {
+    background-color: white;
+    color: #162f4d;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+/* Main content */
+
+main {
+    padding: 30px 5%;
+}
+
+.back-button {
+    display: inline-block;
+    background-color: #365b8c;
+    color: white;
+    text-decoration: none;
+    padding: 12px 22px;
+    border-radius: 8px;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
+#not-found {
+    text-align: center;
+    padding: 40px;
+}
+
+/* Opportunity detail */
+
+.detail {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+}
+
+.detail[hidden] {
+    display: none;
+}
+
+.detail img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.organisation {
+    color: #555;
+    margin: 0;
+}
+
+.detail h1 {
+    font-size: 32px;
+    margin: 5px 0 15px;
+}
+
+.detail h2 {
+    font-size: 19px;
+    margin: 25px 0 8px;
+}
+
+.detail p,
+.detail li {
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.tags span {
+    background-color: #ddd;
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 13px;
+}
+
+.detail-info {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 14px;
+    border-top: 1px solid #ddd;
+    padding-top: 15px;
+    margin: 25px 0 20px;
+}
+
+/* Buttons */
+
+.apply-button,
+.outline-button {
+    display: inline-block;
+    border: none;
+    border-radius: 8px;
+    padding: 12px 26px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    margin: 5px 5px 5px 0;
+}
+
+.apply-button {
+    background-color: #365b8c;
+    color: white;
+}
+
+.apply-button:hover {
+    background-color: #162f4d;
+}
+
+.apply-button:disabled {
+    background-color: #999;
+    cursor: not-allowed;
+}
+
+.outline-button {
+    background: white;
+    color: #365b8c;
+    border: 2px solid #365b8c;
+}
+
+/* Pop-ups */
+
+.popup {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    z-index: 1000;
+}
+
+.popup[hidden] {
+    display: none;
+}
+
+.popup-box {
+    position: relative;
+    background-color: white;
+    border-radius: 12px;
+    padding: 30px;
+    width: 100%;
+    max-width: 460px;
+}
+
+.popup-box h2 {
+    margin-top: 0;
+    color: #162f4d;
+}
+
+.close-button {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+fieldset {
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    margin: 0 0 15px;
+}
+
+.radio,
+.check {
+    display: block;
+    margin: 10px 0;
+    font-size: 14px;
+}
+
+.error {
+    color: #c62828;
+    min-height: 1.2em;
+}
+
+.muted {
+    color: #555;
+}
+
+/* Footer */
+
+footer {
+    background-color: #162f4d;
+    min-height: 85px;
+    margin-top: 40px;
+}
+
+/* Mobile layout */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    nav {
+        gap: 15px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .detail {
+        grid-template-columns: 1fr;
+    }
+}

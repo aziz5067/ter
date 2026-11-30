@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunity - Volunteering Website</title>
+    <link rel="stylesheet" href="detail.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo placeholder"></div>
+
+        <nav>
+            <a href="../home/home.html">Home</a>
+            <a href="../explore/explore.html">Explore</a>
+            <a href="../map/map.html">Map</a>
+            <a href="../home/home.html#about">About us</a>
+            <a href="../login/login.html" class="login-button">
+                Sign In/Up
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <a href="../filter/filter.html" class="back-button">&#10094; Back</a>
+
+        <!-- Shown if the id in the link is wrong -->
+        <p id="not-found" hidden>Sorry, this opportunity could not be found.</p>
+
+        <!-- Opportunity Detail -->
+        <article class="detail" id="detail" hidden>
+
+            <img id="detail-image" src="" alt="">
+
+            <div class="detail-content">
+
+                <p class="organisation" id="detail-organisation"></p>
+                <h1 id="detail-title"></h1>
+
+                <div class="tags">
+                    <span id="detail-category"></span>
+                    <span id="detail-type"></span>
+                    <span id="detail-paid"></span>
+                </div>
+
+                <h2>About the role</h2>
+                <p id="detail-description"></p>
+
+                <h2>What we expect from volunteers</h2>
+                <p id="detail-expectations"></p>
+
+                <h2>Availability</h2>
+                <ul id="detail-slots"></ul>
+
+                <div class="detail-info">
+                    <span>&#128205; <span id="detail-location"></span></span>
+                    <span>Deadline: <span id="detail-deadline"></span></span>
+                    <span id="detail-places"></span>
+                </div>
+
+                <button type="button" class="apply-button" id="apply-button">Apply</button>
+
+            </div>
+
+        </article>
+
+    </main>
+
+    <!-- Pop-up 1: Register Now to Apply (guests) -->
+    <div class="popup" id="popup-register" hidden>
+        <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="register-title">
+            <button type="button" class="close-button" aria-label="Close">&times;</button>
+            <h2 id="register-title">Register now to apply</h2>
+            <p>You can look around as a guest, but you need an account to apply for a role.</p>
+            <a href="../login/login.html" class="apply-button">Sign up</a>
+            <a href="../login/login.html" class="outline-button">I already have an account</a>
+        </div>
+    </div>
+
+    <!-- Pop-up 2: Apply -->
+    <div class="popup" id="popup-apply" hidden>
+        <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="apply-title">
+            <button type="button" class="close-button" aria-label="Close">&times;</button>
+            <h2 id="apply-title">Apply</h2>
+
+            <form id="apply-form">
+                <fieldset>
+                    <legend>Choose a time</legend>
+                    <div id="slot-options"></div>
+                </fieldset>
+
+                <label class="check">
+                    <input type="checkbox" id="email-permission">
+                    Send me email updates about this application (optional)
+                </label>
+
+                <p class="error" id="apply-error" role="alert"></p>
+
+                <button type="submit" class="apply-button" id="submit-button">Submit application</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Pop-up 3: Confirmation -->
+    <div class="popup" id="popup-confirm" hidden>
+        <div class="popup-box" role="dialog" aria-modal="true" aria-labelledby="confirm-title">
+            <button type="button" class="close-button" aria-label="Close">&times;</button>
+            <h2 id="confirm-title">Application sent!</h2>
+            <p>Your reference number is <strong id="reference"></strong>.</p>
+            <p class="muted">You can follow the status on your profile dashboard.</p>
+            <a href="../dashboard/dashboard.html" class="apply-button">Go to my dashboard</a>
+        </div>
+    </div>
+
+    <footer></footer>
+
+    <script src="opportunities.js"></script>
+    <script src="detail.js"></script>
+
+</body>
+</html>
