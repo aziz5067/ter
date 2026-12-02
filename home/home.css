@@ -342,3 +342,11 @@ footer {
         height: 250px;
     }
 }
+/* Hide additional volunteer experiences */
+
+.extra-story[hidden] {
+    display: none;
+}
+.extra-story[hidden] {
+    display: none;
+}

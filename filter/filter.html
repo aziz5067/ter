@@ -1,0 +1,254 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Filter - Volunteering Website</title>
+    <link rel="stylesheet" href="filter.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo placeholder"></div>
+
+        <nav>
+            <a href="../home/home.html">Home</a>
+            <a href="../explore/explore.html">Explore</a>
+            <a href="../home/home.html#about">About us</a>
+            <a href="../login/login.html" class="login-button">
+                Sign In/Up
+            </a>
+        </nav>
+    </header>
+
+    <main>
+
+        <!-- Back Button and Search Bar -->
+        <section class="search-section">
+
+            <a href="../explore/explore.html" class="back-button">
+                &#10094; Back
+            </a>
+
+            <form class="search-bar" id="search-form">
+
+                <input type="text" id="keyword" name="keyword"
+                    placeholder="Job Title, keywords or organisations">
+
+                <input type="text" id="location" name="location"
+                    placeholder="City or Postcode">
+
+                <button type="submit">Find event</button>
+
+            </form>
+
+        </section>
+
+        <!-- Results Heading -->
+        <h2 id="results-title">Results for all opportunities</h2>
+
+        <div class="filter-layout">
+
+            <!-- Filter Sidebar -->
+            <aside class="sidebar">
+
+                <h3>☷ Filters</h3>
+
+                <details>
+                    <summary>Category</summary>
+
+                    <label>
+                        <input type="checkbox" name="category" value="community">
+                        Community Service
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="category" value="wildlife">
+                        Wildlife and Animals
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="category" value="health">
+                        Health and Social Care
+                    </label>
+
+                </details>
+
+                <details>
+                    <summary>Skills</summary>
+
+                    <label>
+                        <input type="checkbox" name="skill" value="beginner">
+                        Beginner
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="skill" value="experienced">
+                        Experienced
+                    </label>
+
+                </details>
+
+                <details>
+                    <summary>Volunteer Type</summary>
+
+                    <label>
+                        <input type="checkbox" name="type" value="individual">
+                        Individual
+                    </label>
+
+                    <label>
+                        <input type="checkbox" name="type" value="group">
+                        Group
+                    </label>
+
+                </details>
+
+            </aside>
+
+            <!-- Search Results -->
+            <section class="results">
+
+                <p id="results-count">4 finds</p>
+
+                <div id="active-filters"></div>
+
+                <div class="opportunity-grid">
+
+                    <!-- Gardening -->
+                    <article class="opportunity-card"
+                        data-category="community"
+                        data-skill="beginner"
+                        data-type="group"
+                        data-location="Newcastle NE">
+
+                        <img src="images/gardening.jpg" alt="Community gardening">
+
+                        <h3>Gardening</h3>
+
+                        <div class="opportunity-info">
+                            <span>Deadline: 25 January 2027</span>
+                            <span>3 spaces available</span>
+                        </div>
+
+                        <p>
+                            Help maintain community gardens by planting
+                            flowers, watering plants and keeping green
+                            spaces clean and welcoming.
+                        </p>
+
+                        <div class="card-bottom">
+                            <span>📍 Newcastle/NE</span>
+                            <button class="favourite" aria-label="Favourite Gardening">♡</button>
+                        </div>
+
+                    </article>
+
+                    <!-- Soup Kitchen -->
+                    <article class="opportunity-card"
+                        data-category="community"
+                        data-skill="beginner"
+                        data-type="group"
+                        data-location="Newcastle NE">
+
+                        <img src="images/soup-kitchen.jpg" alt="Soup kitchen volunteers">
+
+                        <h3>Soup Kitchen</h3>
+
+                        <div class="opportunity-info">
+                            <span>Deadline: 20 December 2026</span>
+                            <span>5 spaces available</span>
+                        </div>
+
+                        <p>
+                            Support people in need by preparing meals,
+                            serving food and helping create a friendly,
+                            welcoming environment.
+                        </p>
+
+                        <div class="card-bottom">
+                            <span>📍 Newcastle/NE</span>
+                            <button class="favourite" aria-label="Favourite Soup Kitchen">♡</button>
+                        </div>
+
+                    </article>
+
+                    <!-- Community Litter Picker -->
+                    <article class="opportunity-card"
+                        data-category="community"
+                        data-skill="beginner"
+                        data-type="group"
+                        data-location="Newcastle NE">
+
+                        <img src="images/litter-picking.jpg" alt="Community litter picking">
+
+                        <h3>Community Litter Picker</h3>
+
+                        <div class="opportunity-info">
+                            <span>Deadline: 15 December 2026</span>
+                            <span>8 spaces available</span>
+                        </div>
+
+                        <p>
+                            Join local volunteers to collect litter,
+                            protect the environment and help keep
+                            parks and streets clean.
+                        </p>
+
+                        <div class="card-bottom">
+                            <span>📍 Newcastle/NE</span>
+                            <button class="favourite" aria-label="Favourite Litter Picking">♡</button>
+                        </div>
+
+                    </article>
+
+                    <!-- Transport Scheme -->
+                    <article class="opportunity-card"
+                        data-category="health"
+                        data-skill="experienced"
+                        data-type="individual"
+                        data-location="Newcastle NE">
+
+                        <img src="images/transport.jpg" alt="Community transport scheme">
+
+                        <h3>Transport Scheme</h3>
+
+                        <div class="opportunity-info">
+                            <span>Deadline: 10 January 2027</span>
+                            <span>12 spaces available</span>
+                        </div>
+
+                        <p>
+                            Help elderly and vulnerable residents
+                            travel safely to medical appointments,
+                            shops and community activities.
+                        </p>
+
+                        <div class="card-bottom">
+                            <span>📍 Newcastle/NE</span>
+                            <button class="favourite" aria-label="Favourite Transport Scheme">♡</button>
+                        </div>
+
+                    </article>
+
+                </div>
+
+                <p id="no-results" hidden>
+                    No matching opportunities found.
+                </p>
+
+            </section>
+
+        </div>
+
+    </main>
+
+    <footer></footer>
+
+    <script src="filter.js"></script>
+
+</body>
+</html>
