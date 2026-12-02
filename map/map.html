@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map - Volunteering Website</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <link rel="stylesheet" href="../detail/detail.css">
+    <link rel="stylesheet" href="map.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo placeholder"></div>
+
+        <nav>
+            <a href="../home/home.html">Home</a>
+            <a href="../explore/explore.html">Explore</a>
+            <a href="../map/map.html">Map</a>
+            <a href="../home/home.html#about">About us</a>
+            <a href="../login/login.html" class="login-button">
+                Sign In/Up
+            </a>
+        </nav>
+    </header>
+
+    <main>
+        <h1 class="map-title">Opportunities near you</h1>
+        <p class="muted">Pins show the general area only, not the exact address.</p>
+
+        <div id="map"></div>
+        <p class="error" id="map-error"></p>
+    </main>
+
+    <footer></footer>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="../detail/opportunities.js"></script>
+    <script src="map.js"></script>
+
+</body>
+</html>
