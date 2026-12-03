@@ -136,6 +136,38 @@ const OPPORTUNITIES = [
             { date: "2027-01-04", time: "09:00 - 12:00" },
             { date: "2027-01-06", time: "13:00 - 16:00" }
         ]
+    },
+    {
+        id: "football",
+        title: "Football Game",
+        organisation: "Newcastle Community Sports",
+        image: "../filter/images/football.jpg",
+        description:
+            "Help organise a local football game, support participants and promote teamwork within " +
+            "the community. You will help set up the pitch, welcome players and keep the game running smoothly.",
+        lookFor: [
+            "Enjoying sport and being outdoors",
+            "Friendly and encouraging with players of all ages",
+            "No football skills needed"
+        ],
+        commitment: [
+            "One Saturday afternoon",
+            "3 hours per session",
+            "Setting up, helping players and tidying up"
+        ],
+        skills: ["Teamwork", "Communication", "Event organising", "Leadership"],
+        volunteeringType: "Unpaid, weekend volunteering. Come solo or as a group.",
+        location: "Leazes Park, Newcastle/NE",
+        address: "Leazes Park, Richardson Rd, Newcastle upon Tyne",
+        lat: 54.9818, lng: -1.6262,
+        email: "sports@example.org",
+        telephone: "0191 498 0005",
+        deadline: "30 January 2027",
+        places: 10,
+        slots: [
+            { date: "2027-01-16", time: "13:00 - 16:00" },
+            { date: "2027-01-30", time: "13:00 - 16:00" }
+        ]
     }
 ];
 

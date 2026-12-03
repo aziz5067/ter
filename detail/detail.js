@@ -4,9 +4,10 @@
 //   - applications        -> list of { reference, opportunityId, user, slot, emailPermission, status, date }
 //   - savedOpportunities  -> list of { user, opportunityId }   (Orville's Saved page can read this)
 //
-// Who is logged in: Orville's log in should do
-//     localStorage.setItem("loggedInUser", <email>)
+// Who is logged in: Orville's log in (account.js) keeps the email of the
+// logged-in person in sessionStorage under "vf_session". We read the same key.
 // For testing without log in, open:  detail.html?id=gardening&test-login
+//   (logs in as Orville's test account Sam Taylor)
 
 
 // ---------- Read the opportunity from the link ----------
@@ -14,12 +15,14 @@
 const params = new URLSearchParams(window.location.search);
 const opportunity = findOpportunity(params.get("id"));
 
+const SESSION_KEY = "vf_session";   // same key as account.js
+
 if (params.has("test-login")) {
-    localStorage.setItem("loggedInUser", "test.volunteer@example.com");
+    try { sessionStorage.setItem(SESSION_KEY, "sam.taylor@example.com"); } catch (e) { /* blocked */ }
 }
 
 function currentUser() {
-    return localStorage.getItem("loggedInUser");
+    try { return sessionStorage.getItem(SESSION_KEY); } catch (e) { return null; }
 }
 
 function loadList(key) {
