@@ -4,50 +4,55 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saved - Assist together</title>
-    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="home/home.css">
     <link rel="stylesheet" href="account.css">
 </head>
 
-<body data-protected data-history="no" data-alt="saved.html">
+<body data-protected data-role="volunteer" data-history="no" data-alt="saved.html">
 
-    <!-- logo and navigation links -->
+    <!-- Header: logo and navigation links -->
     <header>
-        <a href="home.html">
+        <!-- Logo (links to the home page) -->
+        <a href="home/home.html">
             <img src="images/logo.jpg" class="logo" alt="Assist together">
         </a>
 
         <nav>
-            <a href="home.html">Home</a>
-            <a href="explore.html">Explore</a>
-            <a href="home.html#about">About us</a>
+            <a href="home/home.html">Home</a>
+            <a href="explore/explore.html">Explore</a>
+            <a href="home/home.html#about">About us</a>
         </nav>
     </header>
 
+    <!-- Main content -->
     <main class="dash">
 
-        <!-- profile picture, name and log out button -->
+        <!-- Top of the page: profile picture, name and log out button -->
         <div class="dash-head">
+            <!-- Profile picture (first letter of the name until a picture is uploaded) -->
             <div class="avatar" aria-hidden="true" data-avatar>S</div>
             <h1>Hi,<br><span data-user="firstName">Sam</span></h1>
-            <a href="home.html" class="button button-small" data-logout>Log out</a>
+            <!-- Log out button -->
+            <a href="home/home.html" class="button button-small" data-logout>Log out</a>
         </div>
 
-        <!-- dashboard and saved -->
+        <!-- Tabs: Dashboard and Saved -->
         <nav class="tabs" aria-label="Volunteer pages">
             <a href="dashboard-empty.html">Dashboard</a>
             <a href="saved-empty.html" aria-current="page">Saved</a>
         </nav>
 
-        <!-- recent saves -->
+        <!-- Recent saves: empty until the volunteer saves a role -->
         <h2 class="section-title">Recent saves</h2>
+        <!-- Message and Explore button shown when nothing is saved -->
         <div class="empty-state">
             <p>You have no history of saved opportunities</p>
-            <a href="explore.html" class="button">Explore</a>
+            <a href="explore/explore.html" class="button">Explore</a>
         </div>
 
     </main>
 
-    <!-- footer -->
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 Assist together.
             All rights reserved.</p>
@@ -55,6 +60,7 @@
         <p>Home | Explore | About us</p>
     </footer>
 
+    <!-- Script: form checks, accounts and page protection -->
     <script src="account.js"></script>
 </body>
 </html>

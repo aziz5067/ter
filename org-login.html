@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisation sign in - Assist together</title>
+    <link rel="stylesheet" href="home/home.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+
+<body class="org">
+
+    <!-- Header: logo and navigation links -->
+    <header>
+        <!-- Logo (links to the home page) -->
+        <a href="home/home.html">
+            <img src="images/logo.jpg" class="logo" alt="Assist together">
+        </a>
+
+        <nav>
+            <a href="home/home.html">Home</a>
+            <a href="explore/explore.html">Explore</a>
+            <a href="home/home.html#about">About us</a>
+            <a href="login.html" class="login-button">
+                Sign In/Up
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main content -->
+    <main class="auth">
+
+        <!-- Back button -->
+        <a href="login.html" class="back-button">&lsaquo; Back</a>
+
+        <!-- Side picture -->
+        <img src="images/login-organisation.jpg"
+             class="auth-image"
+             alt="People planning around a table with puzzle pieces">
+
+        <!-- Organisation log in card -->
+        <section class="auth-card">
+            <h1>Organisation sign in to recruit volunteers</h1>
+
+            <!-- Organisation log in form -->
+            <form data-form="login" data-role="organisation" method="post" action="/org/login" novalidate>
+
+                <!-- Email -->
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email"
+                           autocomplete="email" required>
+                </div>
+
+                <!-- Password with show / hide button -->
+                <div class="field">
+                    <div class="field-head">
+                        <label for="password">Password</label>
+                        <button type="button" class="toggle-password"
+                                data-target="password" aria-pressed="false">
+                        <!-- Eye icon shown while the password is hidden -->
+                            <span class="icon-show" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </span>
+                        <!-- Eye icon shown while the password is visible -->
+                            <span class="icon-hide" aria-hidden="true" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            </span>
+                            <span class="toggle-label">Show</span>
+                        </button>
+                    </div>
+                    <input id="password" name="password" type="password"
+                           autocomplete="current-password" required>
+                    <!-- Forgot password link -->
+                    <p class="field-link"><a href="#">Forgot password?</a></p>
+                </div>
+
+                <!-- Terms checkbox (ticked by default) -->
+                <div class="field field-check">
+                    <input id="terms" name="terms" type="checkbox" checked required>
+                    <label for="terms">
+                        By logging in, I agree to our <a href="#">Terms of use</a>
+                        and <a href="#">Privacy policy</a>.
+                    </label>
+                </div>
+
+                <!-- Log in button -->
+                <button type="submit" class="button button-full">Log in</button>
+            </form>
+
+            <!-- Create an account option -->
+            <p class="card-note">Don't have an account?</p>
+            <a href="org-signup.html" class="button button-soft button-full">
+                Create an account
+            </a>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Assist together.
+            All rights reserved.</p>
+
+        <p>Home | Explore | About us</p>
+    </footer>
+
+    <!-- Script: form checks, accounts and page protection -->
+    <script src="account.js"></script>
+</body>
+</html>

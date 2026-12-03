@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisation dashboard - Assist together</title>
+    <link rel="stylesheet" href="home/home.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+
+<body class="org" data-protected data-role="organisation">
+
+    <!-- Header: logo and navigation links -->
+    <header>
+        <!-- Logo (links to the home page) -->
+        <a href="home/home.html">
+            <img src="images/logo.jpg" class="logo" alt="Assist together">
+        </a>
+
+        <nav>
+            <a href="home/home.html">Home</a>
+            <a href="explore/explore.html">Explore</a>
+            <a href="home/home.html#about">About us</a>
+        </nav>
+    </header>
+
+    <!-- Main content -->
+    <main class="dash">
+
+        <!-- Top of the page: picture, organisation name and log out button -->
+        <div class="dash-head">
+            <!-- Profile picture (first letter of the organisation name until a picture is uploaded) -->
+            <div class="avatar" aria-hidden="true" data-avatar>E</div>
+            <h1>Welcome back,<br><span data-user="orgName">your organisation</span></h1>
+            <!-- Log out button -->
+            <a href="home/home.html" class="button button-small" data-logout>Log out</a>
+        </div>
+
+        <!-- Placeholder until the organisation pages are built -->
+        <h2 class="section-title">Manage your opportunity listings and applicants</h2>
+        <div class="empty-state">
+            <p>The organisation pages are coming soon.</p>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Assist together.
+            All rights reserved.</p>
+
+        <p>Home | Explore | About us</p>
+    </footer>
+
+    <!-- Script: form checks, accounts and page protection -->
+    <script src="account.js"></script>
+</body>
+</html>

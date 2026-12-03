@@ -4,45 +4,49 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Saved - Assist together</title>
-    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="home/home.css">
     <link rel="stylesheet" href="account.css">
 </head>
 
-<body data-protected data-history="yes" data-alt="saved-empty.html">
+<body data-protected data-role="volunteer" data-history="yes" data-alt="saved-empty.html">
 
-    <!-- logo and navigation links -->
+    <!-- Header: logo and navigation links -->
     <header>
-        <a href="home.html">
+        <!-- Logo (links to the home page) -->
+        <a href="home/home.html">
             <img src="images/logo.jpg" class="logo" alt="Assist together">
         </a>
 
         <nav>
-            <a href="home.html">Home</a>
-            <a href="explore.html">Explore</a>
-            <a href="home.html#about">About us</a>
+            <a href="home/home.html">Home</a>
+            <a href="explore/explore.html">Explore</a>
+            <a href="home/home.html#about">About us</a>
         </nav>
     </header>
 
+    <!-- Main content -->
     <main class="dash">
 
-        <!-- profile picture, name and log out button -->
+        <!-- Top of the page: profile picture, name and log out button -->
         <div class="dash-head">
+            <!-- Profile picture (first letter of the name until a picture is uploaded) -->
             <div class="avatar" aria-hidden="true" data-avatar>S</div>
             <h1>Hi,<br><span data-user="firstName">Sam</span></h1>
-            <a href="home.html" class="button button-small" data-logout>Log out</a>
+            <!-- Log out button -->
+            <a href="home/home.html" class="button button-small" data-logout>Log out</a>
         </div>
 
-        <!-- dashboard and saved -->
+        <!-- Tabs: Dashboard and Saved -->
         <nav class="tabs" aria-label="Volunteer pages">
             <a href="dashboard.html">Dashboard</a>
             <a href="saved.html" aria-current="page">Saved</a>
         </nav>
 
-        <!-- recent saves -->
+        <!-- Recent saves: roles the volunteer has saved -->
         <h2 class="section-title">Recent saves</h2>
         <ul class="row-list">
             <li class="row-item">
-                <!-- role picture -->
+                <!-- Role picture -->
                 <img class="row-thumb" src="images/opp-gardening.jpg" alt="">
                 <div class="row-text">
                     <strong>Gardening</strong>
@@ -50,7 +54,7 @@
                     <span class="meta">Places remaining: 3</span>
                     <span class="meta">Date: 10/12/2026</span>
                 </div>
-                <!-- heart, view and remove buttons -->
+                <!-- Heart, View and Remove buttons -->
                 <div class="saved-actions">
                     <span class="heart" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-9.6-9.2C.8 8.2 3 4.5 6.6 4.5c2 0 3.5 1 5.4 3 1.9-2 3.4-3 5.4-3 3.6 0 5.8 3.7 4.2 7.3C19.5 16.4 12 21 12 21z"/></svg></span>
                     <a href="#" class="button button-small">View</a>
@@ -73,7 +77,7 @@
             </li>
         </ul>
 
-        <!-- unavailable -->
+        <!-- Unavailable: saved roles that are full or have no upcoming events -->
         <h2 class="section-title">Unavailable</h2>
         <ul class="row-list">
             <li class="row-item">
@@ -82,6 +86,7 @@
                     <strong>Community litter picker</strong>
                     <span class="meta">Location: NE1 3DY</span>
                 </div>
+                <!-- Reason the role is unavailable -->
                 <span class="unavailable-note">No upcoming events</span>
             </li>
             <li class="row-item">
@@ -96,7 +101,7 @@
 
     </main>
 
-    <!-- footer -->
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 Assist together.
             All rights reserved.</p>
@@ -104,6 +109,7 @@
         <p>Home | Explore | About us</p>
     </footer>
 
+    <!-- Script: form checks, accounts and page protection -->
     <script src="account.js"></script>
 </body>
 </html>
