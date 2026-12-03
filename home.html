@@ -1,12 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>Volunteering Website</title>
-
     <link rel="stylesheet" href="home.css">
 </head>
 
@@ -14,56 +12,118 @@
 
     <!-- Navigation Bar -->
     <header>
-        <h1>Volunteer Connect</h1>
+        <div class="logo placeholder"></div>
 
         <nav>
             <a href="home.html">Home</a>
             <a href="explore.html">Explore</a>
-            <a href="map.html">Map</a>
-            <a href="login.html">Login</a>
+            <a href="#about">About us</a>
+            <a href="login.html" class="login-button">
+                Sign In/Up
+            </a>
         </nav>
     </header>
 
     <!-- Welcome Section -->
-    <section class="hero">
-        <h2>Make a Difference Today</h2>
+    <main>
+        <section class="hero">
 
-        <p>
-            Find volunteering opportunities
-            and help your community.
-        </p>
+            <div class="hero-content">
+                <h1>Join us in making a<br>difference</h1>
 
-        <a href="explore.html" class="button">
-            Get Started
-        </a>
+                <div class="hero-buttons">
+                    <a href="explore.html" class="button">
+                        Get started
+                    </a>
 
-        <a href="map.html" class="button">
-            Check Nearest Roles
-        </a>
-    </section>
+                    <span class="nearest-events">
+                        &#128205; Check nearest events
+                    </span>
+                </div>
+            </div>
 
-    <!-- Volunteer Stories -->
-    <section class="stories">
-        <h2>Volunteer Experiences</h2>
+            <img src="images/volunteering.jpg"
+                 class="hero-image"
+                 alt="Volunteers helping the community">
 
-        <div class="story-card">
-            <h3>Why I Volunteer</h3>
+        </section>
 
-            <p>
-                Volunteering helped me learn
-                new skills and meet new people.
-            </p>
-        </div>
+        <!-- Volunteer Experiences -->
+        <section class="experiences">
 
-        <button type="button">See More</button>
-    </section>
+            <h2>
+                Experiences from our<br>
+                Volunteers
+            </h2>
+
+            <div class="stories">
+
+                <!-- First Volunteer -->
+                <article class="story">
+
+                    <img src="images/jessica.jpg"
+                         class="story-image"
+                         alt="First volunteer portrait">
+
+                    <div class="story-content">
+                        <p>
+                            "Volunteering at the 'Peoples kitchen'
+                            taught me how a simple hot meal can
+                            change someone's entire day."
+                        </p>
+
+                        <div class="volunteer-info">
+                            <span>Community service</span>
+                            <h3>Jessica Bath</h3>
+                        </div>
+                    </div>
+
+                </article>
+
+                <!-- Second Volunteer -->
+                <article class="story">
+
+                    <img src="images/lucas.jpg"
+                         class="story-image"
+                         alt="Second volunteer portrait">
+
+                    <div class="story-content">
+                        <p>
+                            "I started volunteering near my
+                            neighbourhood with my sister which
+                            erased my initial anxiety about meeting
+                            new people. By the end of the day,
+                            we were both laughing with neighbours
+                            who also share a passion of maintaining
+                            a clean street."
+                        </p>
+
+                        <div class="volunteer-info">
+                            <span>Community service</span>
+                            <h3>Lucas Smith</h3>
+                        </div>
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div class="see-more">
+                <button type="button" class="button">
+                    See More
+                </button>
+            </div>
+
+        </section>
+    </main>
 
     <!-- Footer -->
-    <footer>
-        <p>Volunteering Website - Group Project</p>
+    <footer id="about">
+        <p>&copy; 2026 Volunteering Website.
+            All rights reserved.</p>
+
+        <p>Home | Explore | About us</p>
     </footer>
 
 </body>
 </html>
-
-
