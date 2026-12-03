@@ -95,9 +95,22 @@ function filterOpportunities() {
     resultsCount.textContent =
         count + (count === 1 ? " find" : " finds");
 
-    resultsTitle.textContent = keywordInput.value.trim()
-        ? 'Results for "' + keywordInput.value.trim() + '"'
-        : "Results for all opportunities";
+    const categoryNames = {
+    community: "Community Service",
+    sports: "Sports",
+    wildlife: "Wildlife and Animals",
+    health: "Health and Social Care"
+};
+
+if (categories.length > 0) {
+    resultsTitle.textContent = "Results for " +
+        categories.map(category => categoryNames[category] || category).join(", ");
+} else if (keywordInput.value.trim()) {
+    resultsTitle.textContent = "Results for " +
+        keywordInput.value.trim();
+} else {
+    resultsTitle.textContent = "Results for all opportunities";
+}
 
     noResults.hidden = count !== 0;
 

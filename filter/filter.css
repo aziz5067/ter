@@ -110,8 +110,10 @@ main {
 /* Results heading */
 
 #results-title {
-    font-size: 22px;
-    font-weight: normal;
+    font-size: 28px;
+    font-weight: bold;
+    color: #1c3049;
+    margin-bottom: 15px;
 }
 
 /* Main filter layout */
@@ -289,4 +291,10 @@ footer {
     .opportunity-grid {
         grid-template-columns: 1fr;
     }
+}
+#results-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1c3049;
+    margin-bottom: 15px;
 }
