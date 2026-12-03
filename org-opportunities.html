@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunities - Assist together</title>
+    <!-- applications.css carries the shared organisation header, tabs and panel -->
+    <link rel="stylesheet" href="applications.css">
+    <link rel="stylesheet" href="opportunities.css">
+</head>
+
+<body>
+
+    <!-- logo and navigation links -->
+    <header>
+        <a href="home.html">
+            <img src="images/logo.jpg" class="logo" alt="Assist together">
+        </a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="home.html#about">About us</a>
+        </nav>
+    </header>
+
+    <!-- organisation picture, name and log out button -->
+    <div class="org-page org-page-head">
+        <div class="org-head">
+            <div class="org-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                </svg>
+            </div>
+            <div class="org-titles">
+                <h1>Welcome back,<br><span data-org>[organisation]</span></h1>
+                <p class="org-sub">Manage your opportunity listings and applicants</p>
+            </div>
+            <a href="home.html" class="button button-logout" data-logout>Log out</a>
+        </div>
+    </div>
+
+    <!-- organisation pages. Dashboard and Profile are other people's pages -->
+    <nav class="org-tabs" aria-label="Organisation pages">
+        <a href="org-dashboard.html">Dashboard</a>
+        <a href="org-profile.html">Profile</a>
+        <a href="org-opportunities.html" aria-current="page">Opportunities</a>
+        <a href="applications.html">Application management</a>
+    </nav>
+
+    <main class="org-page">
+
+        <h1 class="opp-heading">Published opportunities</h1>
+        <hr class="opp-rule" id="published-rule" hidden>
+
+        <div class="opp-panel" id="published-panel">
+            <!-- built by opportunities.js -->
+            <ul class="opp-list" id="published-list"></ul>
+            <p class="opp-empty" id="published-empty" hidden>No opportunities posted</p>
+        </div>
+
+        <div class="opp-new-wrap">
+            <button type="button" class="button button-new" id="new-listing">
+                List new opportunities
+            </button>
+        </div>
+
+        <h2 class="opp-heading">Listing drafts</h2>
+        <hr class="opp-rule" id="draft-rule" hidden>
+
+        <!-- built by opportunities.js -->
+        <ul class="opp-list" id="draft-list"></ul>
+        <p class="opp-empty" id="draft-empty" hidden>No saved drafts</p>
+
+        <!-- read out to screen reader users after an action -->
+        <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+
+    </main>
+
+    <!-- Panel for editing a listing or writing a new one -->
+    <div class="review-overlay" id="editor" hidden>
+        <div class="review-box" role="dialog" aria-modal="true" aria-labelledby="editor-title">
+
+            <div class="review-top">
+                <h2 id="editor-title">Edit listing</h2>
+                <button type="button" class="button button-close" id="editor-close">Close</button>
+            </div>
+
+            <div class="opp-form">
+                <label for="editor-name">Volunteer role name</label>
+                <input type="text" id="editor-name" maxlength="80">
+                <p class="field-error" id="editor-name-error" hidden>Give the role a name.</p>
+
+                <label for="editor-summary">Short description</label>
+                <textarea id="editor-summary" maxlength="400"></textarea>
+
+                <label for="editor-image">Picture</label>
+                <select id="editor-image">
+                    <option value="images/opp-gardening.jpg">Gardening</option>
+                    <option value="images/opp-litter-picking.jpg">Litter picking</option>
+                    <option value="images/opp-soup-kitchen.jpg">Soup kitchen</option>
+                    <option value="images/opp-transport.jpg">Transport</option>
+                </select>
+
+                <div class="opp-form-actions">
+                    <button type="button" class="button button-save" id="editor-save">Save</button>
+                    <button type="button" class="button button-cancel" id="editor-cancel">Cancel</button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer>
+        <p>&copy; 2026 Assist together.
+            All rights reserved.</p>
+
+        <p>Home | Explore | About us</p>
+    </footer>
+
+    <script src="opportunities.js"></script>
+</body>
+</html>

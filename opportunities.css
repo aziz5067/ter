@@ -1,0 +1,323 @@
+/* Organisation side: opportunity management.
+   Loads after applications.css, which carries the shared organisation
+   chrome (page reset, header, footer, tabs, welcome block, review panel).
+   Colours and sizes are taken from the Figma wireframe. */
+
+:root {
+    --wf-published: #e5f0c4;        /* Published pill */
+    --wf-published-text: #485511;
+    --wf-closed: #e6cecf;           /* Closed pill and Delete */
+    --wf-closed-text: #c23a3a;
+}
+
+/* Section headings */
+
+.opp-heading {
+    margin: 30px 0 14px;
+    font-size: 19px;
+    font-weight: bold;
+    color: #162f4d;
+}
+
+/* The no-history page: a rule under each heading, and centred grey text.
+   .opp-rule runs the full width of the window, like the tabs do. */
+
+.opp-rule {
+    margin: 10px calc(50% - 50vw) 0;
+    border: none;
+    border-top: 1px solid #000000;
+}
+
+.opp-none {
+    padding: 34px 0;
+    text-align: center;
+    font-size: 16px;
+    color: #666666;
+}
+
+/* Published opportunities sit on a lavender panel */
+
+.opp-panel {
+    padding: 26px 30px 10px;
+    background-color: var(--wf-lavender);
+}
+
+/* with nothing published there is no panel, as in the no-history frame */
+.opp-panel.is-empty {
+    padding: 0;
+    background-color: transparent;
+}
+
+.opp-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.opp-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 0 0 18px;
+    border-bottom: 1px solid #000000;
+}
+
+.opp-row + .opp-row {
+    padding-top: 18px;
+}
+
+.opp-list .opp-row:last-child,
+.opp-list .draft-row:last-child {
+    border-bottom: none;
+}
+
+.opp-thumb {
+    width: 78px;
+    height: 92px;
+    flex-shrink: 0;
+    object-fit: cover;
+}
+
+.opp-body {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
+.opp-title {
+    margin: 0;
+    font-size: 18px;
+    font-weight: normal;
+    color: #000000;
+}
+
+.opp-count {
+    margin: 4px 0 0;
+    font-size: 18px;
+    color: #000000;
+}
+
+.opp-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    margin-top: 14px;
+}
+
+/* Status pill on the right */
+
+.opp-status {
+    flex: 0 0 auto;
+    align-self: center;
+    width: 106px;
+    padding: 5px 0;
+    text-align: center;
+    font-size: 15px;
+    border-radius: 999px;
+}
+
+.opp-status-published {
+    background-color: var(--wf-published);
+    color: var(--wf-published-text);
+}
+
+.opp-status-closed {
+    background-color: var(--wf-closed);
+    color: var(--wf-closed-text);
+}
+
+/* Buttons used on this page. All are pills. */
+
+.button.button-solid,
+.button.button-outline {
+    padding: 5px 0;
+    text-align: center;
+    font-size: 15px;
+    border: 1px solid #2b2b3d;
+    border-radius: 999px;
+}
+
+.button.button-solid {
+    color: #ffffff;
+    background-color: var(--wf-purple);
+}
+
+.button.button-solid:hover {
+    background-color: #4a4a6e;
+}
+
+.button.button-outline {
+    color: #000000;
+    background-color: #ffffff;
+}
+
+.button.button-outline:hover {
+    background-color: #eeeeee;
+}
+
+.button.button-view { width: 105px; }
+.button.button-edit { width: 109px; }
+.button.button-closelisting { width: 132px; }
+.button.button-post { width: 104px; }
+
+.button.button-delete {
+    width: 106px;
+    padding: 5px 0;
+    text-align: center;
+    font-size: 15px;
+    color: var(--wf-closed-text);
+    background-color: var(--wf-closed);
+    border: none;
+    border-radius: 999px;
+}
+
+.button.button-delete:hover {
+    background-color: #dbb8ba;
+}
+
+/* List new opportunities */
+
+.opp-new-wrap {
+    margin: 26px 0 10px;
+    text-align: center;
+}
+
+.button.button-new {
+    width: 361px;
+    max-width: 100%;
+    padding: 17px 0;
+    text-align: center;
+    font-size: 19px;
+    color: #ffffff;
+    background-color: var(--wf-purple);
+    border: none;
+    border-radius: 12px;
+}
+
+.button.button-new:hover {
+    background-color: #4a4a6e;
+}
+
+/* Listing drafts, on the white page rather than the panel */
+
+.draft-row {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding: 20px 0;
+    border-bottom: 1px solid #000000;
+}
+
+.draft-body {
+    flex: 1 1 260px;
+    min-width: 0;
+}
+
+.draft-body .opp-title {
+    margin-bottom: 12px;
+}
+
+.draft-actions {
+    display: flex;
+    gap: 16px;
+    flex: 0 0 auto;
+}
+
+.opp-empty {
+    padding: 34px 0;
+    text-align: center;
+    font-size: 16px;
+    color: #666666;
+}
+
+/* The edit and new-listing panel reuses .review-overlay / .review-box */
+
+.opp-form label {
+    display: block;
+    margin: 0 0 6px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #000000;
+}
+
+.opp-form input,
+.opp-form textarea,
+.opp-form select {
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 10px;
+    font: inherit;
+    font-size: 15px;
+    background-color: #ffffff;
+    border: 1px solid #2b2b3d;
+    border-radius: 6px;
+}
+
+.opp-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.opp-form .field-error {
+    margin: -14px 0 16px;
+    font-size: 14px;
+    color: #a3221a;
+}
+
+.opp-form-actions {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.button.button-save {
+    width: 120px;
+    padding: 10px 0;
+    text-align: center;
+    font-size: 16px;
+    color: #ffffff;
+    background-color: var(--wf-purple);
+    border: 1px solid #2b2b3d;
+    border-radius: 999px;
+}
+
+.button.button-save:hover {
+    background-color: #4a4a6e;
+}
+
+.button.button-cancel {
+    width: 120px;
+    padding: 10px 0;
+    text-align: center;
+    font-size: 16px;
+    color: #000000;
+    background-color: #ffffff;
+    border: 1px solid #2b2b3d;
+    border-radius: 999px;
+}
+
+.button.button-cancel:hover {
+    background-color: #eeeeee;
+}
+
+/* Small screens */
+
+@media (max-width: 900px) {
+
+    .opp-panel {
+        padding: 18px 16px 6px;
+    }
+
+    .opp-status {
+        align-self: flex-start;
+    }
+
+    .draft-actions {
+        flex: 1 1 100%;
+    }
+
+    .button.button-new {
+        width: 100%;
+    }
+}
