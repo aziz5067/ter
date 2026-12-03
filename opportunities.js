@@ -382,13 +382,20 @@ function trapTab(event) {
         el.textContent = ORG.name;
     });
 
+    // Listing creation belongs to another group member's page. The button stays
+    // on screen but does nothing except explain itself. This runs before the
+    // check below so it also works on the no-history page.
+    const newListing = document.getElementById("new-listing");
+    if (newListing) {
+        newListing.addEventListener("click", function () {
+            const note = document.getElementById("new-listing-note");
+            if (note) { note.hidden = false; }
+        });
+    }
+
     if (!document.getElementById("published-list")) { return; }
 
     listings = load();
-
-    document.getElementById("new-listing").addEventListener("click", function (event) {
-        openEditor(null, event.currentTarget);
-    });
 
     const overlay = document.getElementById("editor");
     document.getElementById("editor-close").addEventListener("click", closeEditor);

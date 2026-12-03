@@ -4,6 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Opportunities - Assist together</title>
+    <!-- home.css and account.css carry the site header, footer and base .button -->
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="account.css">
     <!-- applications.css carries the shared organisation header, tabs and panel -->
     <link rel="stylesheet" href="applications.css">
     <link rel="stylesheet" href="opportunities.css">
@@ -55,10 +58,17 @@
         <hr class="opp-rule">
         <p class="opp-none">No opportunities posted</p>
 
+        <!-- Listing creation is another group member's page, so the button is
+             switched off here. aria-disabled rather than disabled, so keyboard
+             and screen reader users can still reach it and hear why. -->
         <div class="opp-new-wrap">
-            <a href="org-opportunities.html" class="button button-new">
+            <button type="button" class="button button-new" id="new-listing"
+                    aria-disabled="true" aria-describedby="new-listing-note">
                 List new opportunities
-            </a>
+            </button>
+            <p class="opp-unavailable" id="new-listing-note" role="status" hidden>
+                Listing an opportunity is unavailable.
+            </p>
         </div>
 
         <h2 class="opp-heading">Listing drafts</h2>

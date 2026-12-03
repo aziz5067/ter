@@ -198,6 +198,32 @@
     background-color: #4a4a6e;
 }
 
+.opp-unavailable {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: #5C5C84;
+}
+
+.button.button-new[aria-disabled="true"] {
+    cursor: not-allowed;
+}
+
+/* Listing creation is another group member's page, so the button is greyed
+   out and the hover lift is removed. */
+
+.button.button-new[aria-disabled="true"],
+.button.button-new[aria-disabled="true"]:hover {
+    background-color: #c4c4cf;
+    color: #55555f;
+    cursor: not-allowed;
+}
+
+.opp-unavailable {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: #666666;
+}
+
 /* Listing drafts, on the white page rather than the panel */
 
 .draft-row {
