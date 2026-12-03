@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application management - Assist together</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="account.css">
+    <link rel="stylesheet" href="applications.css">
+</head>
+
+<body>
+
+    <!-- logo and navigation links -->
+    <header>
+        <a href="home.html">
+            <img src="images/logo.jpg" class="logo" alt="Assist together">
+        </a>
+
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="explore.html">Explore</a>
+            <a href="home.html#about">About us</a>
+        </nav>
+    </header>
+
+    <!-- organisation picture, name and log out button -->
+    <div class="org-page org-page-head">
+        <div class="org-head">
+            <div class="org-avatar" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <circle cx="12" cy="8" r="4"></circle>
+                    <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                </svg>
+            </div>
+            <div class="org-titles">
+                <h1>Welcome back,<br><span data-org>[organisation]</span></h1>
+                <p class="org-sub">Manage your opportunity listings and applicants</p>
+            </div>
+            <a href="home.html" class="button button-logout" data-logout>Log out</a>
+        </div>
+    </div>
+
+    <!-- organisation pages. These three are other people's pages in the group -->
+    <nav class="org-tabs" aria-label="Organisation pages">
+        <a href="org-dashboard.html">Dashboard</a>
+        <a href="org-profile.html">Profile</a>
+        <a href="Manage_opportunities_History.html">Opportunities</a>
+        <a href="manage_applicants_History.html" aria-current="page">Application management</a>
+    </nav>
+
+    <main class="org-page">
+
+        <h1 class="org-heading">Volunteer applications</h1>
+
+        <!-- filter pills -->
+        <div class="filters" role="group" aria-label="Filter applications by status">
+            <button type="button" class="chip" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="chip" data-filter="accepted" aria-pressed="false">Accepted</button>
+            <button type="button" class="chip" data-filter="rejected" aria-pressed="false">Rejected</button>
+            <button type="button" class="chip" data-filter="pending" aria-pressed="false">Pending</button>
+        </div>
+
+        <!-- the applicants, built by applications.js -->
+        <ul class="app-list" id="app-list"></ul>
+        <p class="org-empty" id="filter-empty" hidden></p>
+
+        <!-- read out to screen reader users after an accept or reject -->
+        <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+
+    </main>
+
+    <!-- Review panel: one volunteer's application in full -->
+    <div class="review-overlay" id="review" hidden>
+        <div class="review-box" role="dialog" aria-modal="true" aria-labelledby="review-name">
+
+            <div class="review-top">
+                <h2 id="review-name">Applicant name</h2>
+                <button type="button" class="button button-close" id="review-close">Close</button>
+            </div>
+            <p class="review-role" id="review-role"></p>
+
+            <div class="review-grid">
+                <dl>
+                    <dt>Email:</dt>
+                    <dd id="review-email"></dd>
+
+                    <dt>Skills suited for the role:</dt>
+                    <dd>
+                        <p class="review-legend">Ticked skills are ones this role asks for.</p>
+                        <ul class="skill-list" id="review-skills"></ul>
+                        <p class="review-missing" id="review-missing" hidden></p>
+                    </dd>
+
+                    <dt>Selected date/time</dt>
+                    <dd id="review-slot"></dd>
+
+                    <dt>Age</dt>
+                    <dd id="review-age"></dd>
+                </dl>
+
+                <div class="review-photo" id="review-photo" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"></path>
+                    </svg>
+                </div>
+            </div>
+
+            <!-- Accept and Reject, filled in by applications.js -->
+            <div class="review-actions" id="review-actions"></div>
+
+        </div>
+    </div>
+
+    <!-- footer -->
+    <footer>
+        <p>&copy; 2026 Assist together.
+            All rights reserved.</p>
+
+        <p>Home | Explore | About us</p>
+    </footer>
+
+    <script src="applications.js"></script>
+</body>
+</html>
