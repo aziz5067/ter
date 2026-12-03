@@ -1,8 +1,12 @@
+// account.js - Part A (accounts + volunteer area)
+//
+// BACKEND_READY = false keeps accounts in this browser (see "BROWSER ACCOUNTS" at the bottom).
+// When the real back end exists, set it to true and delete that block.
 const BACKEND_READY = false;
 
-// Helpers
+/* ---------- Helpers ---------- */
 
-// Shows a error red messages
+// Shows a red message under a field and marks the field as invalid.
 function showError(field, message) {
     const holder = field.closest(".field");
     let error = holder.querySelector(".field-error");
@@ -22,7 +26,7 @@ function showError(field, message) {
     );
 }
 
-// Removes the error messages
+// Removes the error messages from a form.
 function clearErrors(form) {
     form.querySelectorAll(".field-error").forEach(function (e) { e.remove(); });
     form.querySelectorAll("[aria-invalid]").forEach(function (f) {
@@ -37,7 +41,7 @@ function clearErrors(form) {
     if (notice) { notice.remove(); }
 }
 
-// Password letter + number + symbol, 8+ characters
+// Same rules as our Log 1 risk table: letter + number + symbol, 8+ characters.
 function passwordProblem(password) {
     if (password.length < 8) { return "Use at least 8 characters."; }
     if (!/[A-Za-z]/.test(password)) { return "Add at least one letter."; }
@@ -48,12 +52,14 @@ function passwordProblem(password) {
     return "";
 }
 
+// Finds a field's label text, used in the error messages.
 function labelText(form, field) {
     const label = form.querySelector('label[for="' + field.id + '"]');
     return label ? label.textContent.trim().toLowerCase() : "this field";
 }
 
-// Date of birth dropdowns
+/* ---------- Date of birth dropdowns (month / date / year) ---------- */
+
 (function fillDateOfBirth() {
     const months = ["January", "February", "March", "April", "May", "June",
                     "July", "August", "September", "October", "November", "December"];
@@ -85,7 +91,8 @@ function labelText(form, field) {
     document.querySelectorAll('select[data-dob="year"]').forEach(function (s) { fill(s, years); });
 })();
 
-// Form validation
+/* ---------- Form validation ---------- */
+
 document.querySelectorAll("form[data-form]").forEach(function (form) {
     form.addEventListener("submit", function (event) {
         clearErrors(form);
@@ -163,7 +170,8 @@ document.querySelectorAll("form[data-form]").forEach(function (form) {
     });
 });
 
-// Show / hide password
+/* ---------- Show / hide password ---------- */
+
 document.querySelectorAll(".toggle-password").forEach(function (button) {
     const label = button.querySelector(".toggle-label");
     const iconShow = button.querySelector(".icon-show");
@@ -182,7 +190,8 @@ document.querySelectorAll(".toggle-password").forEach(function (button) {
     });
 });
 
-// Saved page remove item
+/* ---------- Saved page: remove an item ---------- */
+
 document.querySelectorAll(".remove-saved").forEach(function (button) {
     button.addEventListener("click", function () {
         const item = button.closest("li");
@@ -194,20 +203,29 @@ document.querySelectorAll(".remove-saved").forEach(function (button) {
             empty.className = "empty-state";
             empty.innerHTML =
                 "<p>You have no history of saved opportunities</p>" +
-                "<a href=\"explore.html\" class=\"button\">Explore</a>";
+                "<a href=\"explore/explore.html\" class=\"button\">Explore</a>";
             list.replaceWith(empty);
         }
     });
 });
 
-const USERS_KEY = "vf_users";
-const SESSION_KEY = "vf_session"; 
+/* =====================================================================
+   BROWSER ACCOUNTS - temporary stand-in for the back end.
+   Accounts are saved in this browser only (localStorage), so other
+   people's computers cannot see them. Passwords are never stored as
+   text: only a salted PBKDF2 hash. Delete this whole block when the real
+   back end exists (it will do the same job with a database).
+   ===================================================================== */
 
-// Accounts that already exist
+const USERS_KEY = "vf_users";      // list of accounts (localStorage)
+const SESSION_KEY = "vf_session";  // email of who is logged in (this tab only)
+
+// Accounts that already exist. Only hashes are written here, not passwords.
 const SEED_USERS = [
     {
         name: "Sam Taylor",
         email: "sam.taylor@example.com",
+        role: "volunteer",
         salt: "46be0f07c9cbc6d13f8f35777fedb584",
         hash: "0f26a40c5677ea02905640dc0c2883372f5d387d154e0d952725ef84839e0497",
         gender: "",
@@ -219,6 +237,7 @@ const SEED_USERS = [
     {
         name: "Priya Shah",
         email: "priya.shah@example.com",
+        role: "volunteer",
         salt: "d7f2015e010ccb87273e995d2178ba9a",
         hash: "8f979739723e2d7562898590d98549ef2b485f774fb26abc1f6d7b5d8282eb81",
         gender: "",
@@ -230,8 +249,35 @@ const SEED_USERS = [
     {
         name: "Jordan Lee",
         email: "jordan.lee@example.com",
+        role: "volunteer",
         salt: "3e34fff8666c868165c3e805a82f2bd2",
         hash: "d81c0b020ba2691160b7b698c5f1932024aea7eca096a225af2fb29e08d95f9a",
+        gender: "",
+        dob: null,
+        skills: "",
+        photo: "",
+        hasHistory: false
+    },
+    {
+        name: "Maya Patel",
+        email: "maya.patel@eastsidefood.example",
+        role: "organisation",
+        orgName: "Eastside Food Project",
+        salt: "4fb8dec092a7c6a49c7b747bddf31af5",
+        hash: "490a8ff7934fa497520a3816d80b62f4a42298ba964ac51ea252e5c5b8fadf09",
+        gender: "",
+        dob: null,
+        skills: "",
+        photo: "",
+        hasHistory: false
+    },
+    {
+        name: "Tom Reed",
+        email: "tom.reed@quaysidecommunity.example",
+        role: "organisation",
+        orgName: "Quayside Community Group",
+        salt: "797393785ba8a1aef41374991c8f96bf",
+        hash: "c014d3a7b918e75aea4ff5fa21efe60e395f779f1a05d6341b5f5b689c23552f",
         gender: "",
         dob: null,
         skills: "",
@@ -240,9 +286,9 @@ const SEED_USERS = [
     }
 ];
 
-// Storage helpers
+/* ---------- Storage helpers ---------- */
 
-// Reads the list of accounts saved
+// Reads the list of accounts saved in this browser.
 function loadUsers() {
     try {
         const list = JSON.parse(localStorage.getItem(USERS_KEY));
@@ -252,7 +298,7 @@ function loadUsers() {
     }
 }
 
-// Saves the list of accounts
+// Saves the list of accounts. Returns false if the browser blocks storage.
 function saveUsers(users) {
     try {
         localStorage.setItem(USERS_KEY, JSON.stringify(users));
@@ -262,6 +308,7 @@ function saveUsers(users) {
     }
 }
 
+// Adds the three existing accounts if they are missing.
 function ensureSeedUsers() {
     const users = loadUsers();
     let changed = false;
@@ -274,6 +321,7 @@ function ensureSeedUsers() {
     if (changed) { saveUsers(users); }
 }
 
+// Who is logged in (kept only for this browser tab).
 function getSessionEmail() {
     try { return sessionStorage.getItem(SESSION_KEY); } catch (e) { return null; }
 }
@@ -293,7 +341,9 @@ function currentUser() {
     return loadUsers().find(function (u) { return u.email === email; }) || null;
 }
 
-// Password hashing
+/* ---------- Password hashing (PBKDF2 with a random salt) ---------- */
+
+// Helpers that turn bytes into text and back, and make a random salt.
 function bytesToHex(bytes) {
     return Array.prototype.map.call(bytes, function (b) {
         return b.toString(16).padStart(2, "0");
@@ -312,7 +362,7 @@ function randomHex(length) {
     return bytesToHex(crypto.getRandomValues(new Uint8Array(length)));
 }
 
-// Turns a password into a hash
+// Turns a password and a salt into a hash (PBKDF2, 100,000 rounds).
 async function hashPassword(password, saltHex) {
     const key = await crypto.subtle.importKey(
         "raw", new TextEncoder().encode(password), "PBKDF2", false, ["deriveBits"]);
@@ -322,6 +372,7 @@ async function hashPassword(password, saltHex) {
     return bytesToHex(new Uint8Array(bits));
 }
 
+// Checks the browser can hash passwords (needs localhost or https).
 function cryptoAvailable() {
     return !!(window.crypto && window.crypto.subtle);
 }
@@ -329,9 +380,9 @@ function cryptoAvailable() {
 const NO_CRYPTO_MESSAGE =
     "This browser can't protect passwords on this address. Open the site with Live Server (http://localhost).";
 
-// Profile picture
+/* ---------- Profile picture: shrink to a small square before saving ---------- */
 
-// Checks the chosen picture is a PNG or JPEG under 5 MB
+// Checks the chosen picture is a PNG or JPEG under 5 MB.
 function pictureProblem(input) {
     const file = input && input.files && input.files[0];
     if (!file) { return ""; }
@@ -341,12 +392,13 @@ function pictureProblem(input) {
     return "";
 }
 
-// Shrinks the picture to a small square and returns it as text
+// Shrinks the picture to a small square and returns it as text.
 function readPicture(input) {
     return new Promise(function (resolve) {
         const file = input && input.files && input.files[0];
         if (!file) { resolve(""); return; }
 
+        // If the picture cannot be read in time, sign up without it instead of hanging
         setTimeout(function () { resolve(""); }, 5000);
 
         const reader = new FileReader();
@@ -376,9 +428,9 @@ function readPicture(input) {
     });
 }
 
-// Sign up and log in
+/* ---------- Sign up and log in ---------- */
 
-// Creates an account from the sign up form, then logs the person in
+// Creates an account from the sign up form, then logs the person in.
 async function localRegister(form) {
     const field = function (name) { return form.querySelector('[name="' + name + '"]'); };
     const emailField = field("email");
@@ -402,21 +454,33 @@ async function localRegister(form) {
             return;
         }
 
+        const role = form.dataset.role || "volunteer";
         const salt = randomHex(16);
         const gender = form.querySelector('input[name="gender"]:checked');
 
-        users.push({
+        const account = {
             name: field("name").value.trim(),
             email: email,
+            role: role,
             salt: salt,
             hash: await hashPassword(field("password").value, salt),
             gender: gender ? gender.value : "",
-            dob: { month: field("dob_month").value, day: field("dob_day").value, year: field("dob_year").value },
+            dob: field("dob_month")
+                ? { month: field("dob_month").value, day: field("dob_day").value, year: field("dob_year").value }
+                : null,
             skills: field("skills") ? field("skills").value.trim() : "",
             photo: await readPicture(photoField),
             hasHistory: false,
             createdAt: new Date().toISOString()
-        });
+        };
+
+        if (role === "organisation") {
+            account.orgName = field("org_name").value.trim();
+            account.regNumber = field("reg_number") ? field("reg_number").value.trim() : "";
+            account.marketing = field("marketing") ? field("marketing").checked : false;
+        }
+
+        users.push(account);
 
         if (!saveUsers(users)) {
             showError(emailField, "Your account could not be saved in this browser (storage is full or blocked).");
@@ -424,14 +488,20 @@ async function localRegister(form) {
         }
 
         setSession(email);
-        // A brand new account with no history
-        window.location.href = "dashboard-empty.html";
+        // A brand new account has no history, so volunteers see the "no history" version
+        window.location.href = role === "organisation" ? "org-dashboard.html" : "dashboard-empty.html";
     } finally {
         button.disabled = false;
     }
 }
 
-// Checks the email and password, then opens the right dashboard
+// The first page a person sees after logging in.
+function homePageFor(user) {
+    if (user.role === "organisation") { return "org-dashboard.html"; }
+    return user.hasHistory ? "dashboard.html" : "dashboard-empty.html";
+}
+
+// Checks the email and password, then opens the right dashboard.
 async function localLogin(form) {
     const emailField = form.querySelector('input[name="email"]');
     const passwordField = form.querySelector('input[name="password"]');
@@ -445,12 +515,24 @@ async function localLogin(form) {
         const email = emailField.value.trim().toLowerCase();
         const user = loadUsers().find(function (u) { return u.email === email; });
 
+        // Hash even when the email is unknown, so both cases take the same time
         const hash = await hashPassword(passwordField.value, user ? user.salt : "00".repeat(16));
 
         if (user && hash === user.hash) {
+            const accountRole = user.role || "volunteer";
+            const pageRole = form.dataset.role || "volunteer";
+
+            // A volunteer account can't use the organisation log in, and the other way round
+            if (accountRole !== pageRole) {
+                showError(passwordField, accountRole === "organisation"
+                    ? "This is an organisation account. Use Organisation log in."
+                    : "This is a volunteer account. Use the volunteer log in.");
+                passwordField.focus();
+                return;
+            }
+
             setSession(user.email);
-            const target = user.hasHistory ? "dashboard.html" : "dashboard-empty.html";
-            window.location.href = target;
+            window.location.href = homePageFor(user);
         } else {
             showError(passwordField, "Email or password is not right.");
             passwordField.focus();
@@ -460,16 +542,23 @@ async function localLogin(form) {
     }
 }
 
-// Protect, fill in the user, log out
+/* ---------- Every page: protect, fill in the user, log out ---------- */
 
 if (!BACKEND_READY) {
     ensureSeedUsers();
     const user = currentUser();
 
+    // Pages marked data-protected need a logged-in user
     if (document.body.hasAttribute("data-protected") && !user) {
         window.location.replace("login.html");
     }
 
+    // Pages made for one kind of account send the other kind to their own home page
+    if (user && document.body.dataset.role && (user.role || "volunteer") !== document.body.dataset.role) {
+        window.location.replace(homePageFor(user));
+    }
+
+    // Show the version of the page that matches the account (history or no history)
     if (user && document.body.dataset.history) {
         const pageHasHistory = document.body.dataset.history === "yes";
         if (Boolean(user.hasHistory) !== pageHasHistory) {
@@ -481,6 +570,7 @@ if (!BACKEND_READY) {
         const first = user.name.split(" ")[0] || "there";
         const values = {
             firstName: first,
+            orgName: user.orgName || first,
             email: user.email,
             skills: user.skills || "No skills added yet"
         };
@@ -497,7 +587,8 @@ if (!BACKEND_READY) {
                 el.textContent = "";
                 el.appendChild(img);
             } else {
-                el.textContent = first.charAt(0).toUpperCase();
+                const initialSource = user.role === "organisation" && user.orgName ? user.orgName : first;
+                el.textContent = initialSource.charAt(0).toUpperCase();
             }
         });
     }

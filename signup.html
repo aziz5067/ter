@@ -4,69 +4,73 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Become a volunteer - Assist together</title>
-    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="home/home.css">
     <link rel="stylesheet" href="account.css">
 </head>
 
 <body>
 
-    <!-- logo and navigation links -->
+    <!-- Header: logo and navigation links -->
     <header>
-        <a href="home.html">
+        <!-- Logo (links to the home page) -->
+        <a href="home/home.html">
             <img src="images/logo.jpg" class="logo" alt="Assist together">
         </a>
 
         <nav>
-            <a href="home.html">Home</a>
-            <a href="explore.html">Explore</a>
-            <a href="home.html#about">About us</a>
+            <a href="home/home.html">Home</a>
+            <a href="explore/explore.html">Explore</a>
+            <a href="home/home.html#about">About us</a>
             <a href="login.html" class="login-button">
                 Sign In/Up
             </a>
         </nav>
     </header>
 
-    <main class="auth">
+    <!-- Main content -->
+    <main class="auth auth-wide">
 
-        <!-- back button -->
+        <!-- Back button -->
         <a href="login.html" class="back-button">&lsaquo; Back</a>
 
-        <!-- side picture -->
-        <img src="images/volunteering.jpg"
+        <!-- Side picture -->
+        <img src="images/login-volunteers.jpg"
              class="auth-image"
-             alt="Volunteers helping the community">
+             alt="Volunteers collecting litter together">
 
-        <!-- sign up card -->
+        <!-- Sign up card -->
         <section class="auth-card">
             <h1>Become a volunteer</h1>
 
-            <!-- sign up form -->
-            <form data-form="register" method="post" action="/register"
+            <!-- Sign up form -->
+            <form data-form="register" data-role="volunteer" method="post" action="/register"
                   enctype="multipart/form-data" novalidate>
 
-                <!-- name -->
+                <!-- Name -->
                 <div class="field">
                     <label for="name">Name</label>
                     <input id="name" name="name" type="text"
                            autocomplete="name" required>
                 </div>
 
-                <!-- email -->
+                <!-- Email -->
                 <div class="field">
                     <label for="email">Email</label>
                     <input id="email" name="email" type="email"
                            autocomplete="email" required>
                 </div>
 
-                <!-- password -->
+                <!-- Password with show / hide button -->
                 <div class="field">
                     <div class="field-head">
                         <label for="password">Password</label>
                         <button type="button" class="toggle-password"
                                 data-target="password" aria-pressed="false">
+                            <!-- Eye icon shown while the password is hidden -->
                             <span class="icon-show" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                             </span>
+                            <!-- Eye icon shown while the password is visible -->
                             <span class="icon-hide" aria-hidden="true" hidden>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
                             </span>
@@ -77,13 +81,13 @@
                            autocomplete="new-password"
                            data-hint="password-hint" aria-describedby="password-hint"
                            required>
-                    <!-- password rules -->
+                    <!-- Password rules shown under the field -->
                     <p class="hint" id="password-hint">
                         At least 8 characters, with a letter, a number and a symbol (for example @, # or *).
                     </p>
                 </div>
 
-                <!-- re-enter password -->
+                <!-- Re-enter password with show / hide button -->
                 <div class="field">
                     <div class="field-head">
                         <label for="confirm-password">Enter password again</label>
@@ -102,7 +106,7 @@
                            type="password" autocomplete="new-password" required>
                 </div>
 
-                <!-- gender -->
+                <!-- Gender (optional) -->
                 <fieldset class="field radio-group">
                     <legend>What's your gender? <span class="optional">(optional)</span></legend>
                     <label><input type="radio" name="gender" value="female"> Female</label>
@@ -110,7 +114,7 @@
                     <label><input type="radio" name="gender" value="non-binary"> Non-binary</label>
                 </fieldset>
 
-                <!-- date of birth -->
+                <!-- Date of birth (the month, date and year options are filled in by account.js) -->
                 <fieldset class="field dob">
                     <legend>What's your date of birth?</legend>
                     <div class="dob-row">
@@ -129,19 +133,19 @@
                     </div>
                 </fieldset>
 
-                <!-- skills and experience -->
+                <!-- Skills and experience (optional) -->
                 <div class="field">
                     <label for="skills">Enter your skills and experience <span class="optional">(optional)</span></label>
                     <input id="skills" name="skills" type="text" placeholder="Enter skills">
                 </div>
 
-                <!-- profile picture -->
+                <!-- Profile picture (optional) -->
                 <div class="field">
                     <label for="photo">Select a profile picture <span class="optional">(optional)</span></label>
                     <input id="photo" name="photo" type="file" accept="image/png, image/jpeg">
                 </div>
 
-                <!-- terms checkbox -->
+                <!-- Terms checkbox (left unticked on purpose: people should choose to agree) -->
                 <div class="field field-check">
                     <input id="terms" name="terms" type="checkbox" required>
                     <label for="terms">
@@ -150,11 +154,11 @@
                     </label>
                 </div>
 
-                <!-- create account button -->
+                <!-- Create account button -->
                 <button type="submit" class="button button-full">Create an account</button>
             </form>
 
-            <!-- link to log in page -->
+            <!-- Link to the log in page -->
             <p class="switch">
                 Already have an account? <a href="login.html">Log in</a>
             </p>
@@ -162,7 +166,7 @@
 
     </main>
 
-    <!-- footer -->
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 Assist together.
             All rights reserved.</p>
@@ -170,6 +174,7 @@
         <p>Home | Explore | About us</p>
     </footer>
 
+    <!-- Script: form checks, accounts and page protection -->
     <script src="account.js"></script>
 </body>
 </html>

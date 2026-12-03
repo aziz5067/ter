@@ -4,64 +4,67 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Log in - Assist together</title>
-    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="home/home.css">
     <link rel="stylesheet" href="account.css">
 </head>
 
 <body>
 
-    <!-- logo and navigation links -->
+    <!-- Header: logo and navigation links -->
     <header>
-        <a href="home.html">
+        <!-- Logo (links to the home page) -->
+        <a href="home/home.html">
             <img src="images/logo.jpg" class="logo" alt="Assist together">
         </a>
 
         <nav>
-            <a href="home.html">Home</a>
-            <a href="explore.html">Explore</a>
-            <a href="home.html#about">About us</a>
+            <a href="home/home.html">Home</a>
+            <a href="explore/explore.html">Explore</a>
+            <a href="home/home.html#about">About us</a>
             <a href="login.html" class="login-button">
                 Sign In/Up
             </a>
         </nav>
     </header>
 
+    <!-- Main content -->
     <main class="auth">
 
-        <!-- back button -->
-        <a href="home.html" class="back-button">&lsaquo; Back</a>
+        <!-- Back button -->
+        <a href="home/home.html" class="back-button">&lsaquo; Back</a>
 
-        <!-- side picture -->
-        <img src="images/volunteering.jpg"
+        <!-- Side picture -->
+        <img src="images/login-volunteers.jpg"
              class="auth-image"
-             alt="Volunteers helping the community">
+             alt="Volunteers collecting litter together">
 
-        <!-- heading and log in card -->
-        <div class="auth-main">
-        <h2 class="auth-heading">Join &lsquo;Assist together&rsquo; Now</h2>
-
+        <!-- Log in card -->
         <section class="auth-card">
+            <!-- Heading and title -->
+            <h2 class="auth-heading">Join &lsquo;Assist together&rsquo; Now</h2>
             <h1>Log in</h1>
 
-            <!-- log in form -->
-            <form data-form="login" method="post" action="/login" novalidate>
+            <!-- Log in form -->
+            <form data-form="login" data-role="volunteer" method="post" action="/login" novalidate>
 
-                <!-- email -->
+                <!-- Email -->
                 <div class="field">
                     <label for="email">Email</label>
                     <input id="email" name="email" type="email"
                            autocomplete="email" required>
                 </div>
 
-                <!-- password -->
+                <!-- Password with show / hide button -->
                 <div class="field">
                     <div class="field-head">
                         <label for="password">Password</label>
                         <button type="button" class="toggle-password"
                                 data-target="password" aria-pressed="false">
+                            <!-- Eye icon shown while the password is hidden -->
                             <span class="icon-show" aria-hidden="true">
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
                             </span>
+                            <!-- Eye icon shown while the password is visible -->
                             <span class="icon-hide" aria-hidden="true" hidden>
                                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
                             </span>
@@ -70,11 +73,11 @@
                     </div>
                     <input id="password" name="password" type="password"
                            autocomplete="current-password" required>
-                    <!-- forgot password link -->
+                    <!-- Forgot password link -->
                     <p class="field-link"><a href="#">Forgot password?</a></p>
                 </div>
 
-                <!-- terms checkbox -->
+                <!-- Terms checkbox (ticked by default) -->
                 <div class="field field-check">
                     <input id="terms" name="terms" type="checkbox" checked required>
                     <label for="terms">
@@ -83,24 +86,28 @@
                     </label>
                 </div>
 
-                <!-- log in button -->
+                <!-- Log in button -->
                 <button type="submit" class="button button-full">Log in</button>
             </form>
 
+            <!-- Sign up option -->
             <p class="divider"><span>OR</span></p>
+            <p class="card-note">Don't have an account?</p>
+            <a href="signup.html" class="button button-light button-full">
+                Set up a volunteer account
+            </a>
 
-            <!-- sign up option -->
-            <h2 class="card-heading">Set up a volunteer account</h2>
-
-            <a href="signup.html" class="button button-outline button-full">
-                Sign up
+            <!-- Organisation option -->
+            <p class="divider"><span>OR</span></p>
+            <h2 class="card-heading">Recruit volunteers</h2>
+            <a href="org-login.html" class="button button-dark button-full">
+                Organisation log in
             </a>
         </section>
-        </div>
 
     </main>
 
-    <!-- footer -->
+    <!-- Footer -->
     <footer>
         <p>&copy; 2026 Assist together.
             All rights reserved.</p>
@@ -108,6 +115,7 @@
         <p>Home | Explore | About us</p>
     </footer>
 
+    <!-- Script: form checks, accounts and page protection -->
     <script src="account.js"></script>
 </body>
 </html>

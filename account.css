@@ -1,4 +1,6 @@
-/* Colours */
+/* account.css - Part A (accounts + volunteer area). Load it AFTER home.css. */
+
+/* Colours used on these pages */
 :root {
     --navy: #162f4d;
     --blue: #365b8c;
@@ -9,7 +11,9 @@
     --error: #a8231b;
 }
 
-/* Focus (keyboard users) */
+/* ---------- Focus (keyboard users) ---------- */
+
+/* Outline shown when something is selected with the keyboard */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
@@ -18,17 +22,33 @@ textarea:focus-visible {
     outline-offset: 2px;
 }
 
-/* Buttons */
+/* ---------- Button variants (extend .button from home.css) ---------- */
+
+/* Logo picture in the header */
+header img.logo {
+    display: block;
+    width: auto;
+    height: 40px;
+    object-fit: contain;
+    background-color: white;
+    border-radius: 6px;
+}
+
+/* Buttons use the same font as the page */
 .button {
     font-family: inherit;
 }
 
+/* Button that fills the width of its card */
 .button.button-full {
     display: block;
     width: 100%;
+    padding: 17px 24px;
+    font-size: 17px;
     text-align: center;
 }
 
+/* White button with a dark outline */
 .button.button-outline {
     background-color: white;
     color: var(--navy);
@@ -39,40 +59,46 @@ textarea:focus-visible {
     background-color: var(--pale);
 }
 
+/* Smaller button */
 .button.button-small {
     padding: 8px 18px;
     font-size: 14px;
 }
 
-/* Log in / sign up pages */
+/* ---------- Log in / sign up pages ---------- */
 
-/* Back button */
+/* Log in and sign up layout: Back button, side picture and card in a grid */
 .auth {
     display: grid;
-    grid-template-columns: 320px minmax(0, 500px);
+    grid-template-columns: 37% 43%;
     grid-template-rows: auto 1fr;
-    gap: 24px 64px;
-    justify-content: center;
+    column-gap: 8%;
+    row-gap: 44px;
+    justify-content: start;
     align-items: start;
-    max-width: 1100px;
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 30px 5% 70px;
+    padding: 30px 0 80px 2%;
 }
 
+/* Back button top left, image under it, card on the right spanning both rows */
 .auth > .back-button { grid-column: 1; grid-row: 1; }
 .auth > .auth-image { grid-column: 1; grid-row: 2; }
-.auth > .auth-card,
-.auth > .auth-main { grid-column: 2; grid-row: 1 / span 2; }
+.auth > .auth-card { grid-column: 2; grid-row: 1 / span 2; }
 
-.auth-main {
-    width: 100%;
-    max-width: 500px;
+/* Wrapper for the heading and card on the log in page */
+
+/* Heading above the log in card */
+.auth-heading {
+    margin: 0;
+    text-align: center;
+    font-size: 28px;
+    font-weight: bold;
+    line-height: 1.2;
 }
 
-.auth-heading {
-    margin: 0 0 16px;
-    text-align: center;
-    font-size: 22px;
+.auth-heading + h1 {
+    margin-top: 6px;
 }
 
 /* Side picture */
@@ -80,31 +106,36 @@ textarea:focus-visible {
     width: 100%;
     aspect-ratio: 2 / 3;
     object-fit: cover;
-    border: 1px solid var(--line);
-    border-radius: 12px;
 }
 
+/* White card that holds the form */
 .auth-card {
     width: 100%;
-    max-width: 500px;
     margin: 0;
-    padding: 32px 36px 36px;
+    padding: 36px 7% 40px;
     background-color: white;
-    border: 1px solid var(--line);
-    border-radius: 20px;
+    border: 1px solid #d5d5d5;
+    border-radius: 28px;
 }
 
+/* Card title */
 .auth-card h1 {
-    margin: 0 0 24px;
+    margin: 0 0 28px;
     text-align: center;
-    font-size: 28px;
-    font-weight: 500;
+    font-size: 30px;
+    font-weight: 400;
+}
+
+.auth-card-plain h1 {
+    margin-bottom: 26px;
+    font-size: 22px;
 }
 
 .auth-card h1 + .lead {
     margin-top: -12px;
 }
 
+/* Short line of text under a title */
 .lead {
     margin: 0 0 28px;
     text-align: center;
@@ -112,11 +143,12 @@ textarea:focus-visible {
     line-height: 1.5;
 }
 
-/* Form field: label, box and messages */
+/* One form field: label, box and messages */
 .field {
     margin-bottom: 20px;
 }
 
+/* Small label above a box */
 .field label {
     display: block;
     margin-bottom: 6px;
@@ -132,10 +164,11 @@ textarea:focus-visible {
 .field input[type="date"],
 .field textarea {
     width: 100%;
-    padding: 12px 14px;
+    padding: 15px 16px;
     font: inherit;
-    border: 1px solid #7b8798;
-    border-radius: 8px;
+    font-size: 15px;
+    border: 1px solid #8a94a3;
+    border-radius: 10px;
     background-color: white;
 }
 
@@ -144,17 +177,20 @@ textarea:focus-visible {
     resize: vertical;
 }
 
+/* Red border when a field has an error */
 .field input[aria-invalid="true"] {
     border-color: var(--error);
     border-width: 2px;
 }
 
+/* Small helper text under a field */
 .hint {
     margin: 6px 0 0;
     font-size: 13px;
     color: var(--muted);
 }
 
+/* Red error message */
 .field-error {
     margin: 6px 0 0;
     font-size: 14px;
@@ -162,6 +198,7 @@ textarea:focus-visible {
     font-weight: bold;
 }
 
+/* Row with the label on the left and the show / hide button on the right */
 .field-head {
     display: flex;
     justify-content: space-between;
@@ -173,15 +210,15 @@ textarea:focus-visible {
     margin: 0;
 }
 
-/* Show / hide password */
+/* Show / hide password button */
 .toggle-password {
     display: inline-flex;
     align-items: center;
     gap: 6px;
     padding: 0;
     font: inherit;
-    font-size: 13px;
-    color: var(--navy);
+    font-size: 14px;
+    color: #666666;
     background: none;
     border: none;
     cursor: pointer;
@@ -193,6 +230,7 @@ textarea:focus-visible {
     vertical-align: -3px;
 }
 
+/* Checkbox with its text (terms) */
 .field.field-check {
     display: flex;
     flex-wrap: wrap;
@@ -204,6 +242,7 @@ textarea:focus-visible {
     width: 20px;
     height: 20px;
     margin-top: 2px;
+    accent-color: #111111;
 }
 
 .field-check label {
@@ -217,11 +256,13 @@ textarea:focus-visible {
     flex-basis: 100%;
 }
 
+/* Links inside the terms text and under forms */
 .field-check a,
 .switch a {
-    color: var(--blue);
+    color: #111111;
 }
 
+/* Line with OR in the middle */
 .divider {
     display: flex;
     align-items: center;
@@ -239,6 +280,7 @@ textarea:focus-visible {
     background-color: var(--line);
 }
 
+/* Small centred text under a form */
 .switch {
     margin-top: 22px;
     text-align: center;
@@ -246,6 +288,7 @@ textarea:focus-visible {
     color: var(--muted);
 }
 
+/* Green message box */
 .notice {
     margin: 0 0 20px;
     padding: 12px 14px;
@@ -257,16 +300,16 @@ textarea:focus-visible {
     line-height: 1.4;
 }
 
-/* Volunteer dashboard and saved page */
+/* ---------- Volunteer dashboard and saved page ---------- */
 
-/* Page container */
+/* Dashboard and Saved pages: page container */
 .dash {
     max-width: 1100px;
     margin: 0 auto;
     padding: 30px 5% 60px;
 }
 
-/* Picture, name and log out button */
+/* Top of the page: picture, name and log out button */
 .dash-head {
     display: flex;
     align-items: center;
@@ -283,6 +326,7 @@ textarea:focus-visible {
     margin-left: 6px;
 }
 
+/* Round profile picture or first letter of the name */
 .avatar {
     display: grid;
     place-items: center;
@@ -333,18 +377,21 @@ textarea:focus-visible {
     box-shadow: inset 0 -3px 0 var(--blue);
 }
 
+/* Details and experience on the left, achievements on the right */
 .top-grid {
     display: grid;
     grid-template-columns: 1.2fr 1fr;
     gap: 16px;
 }
 
+/* Stacks the details and experience boxes */
 .stack {
     display: grid;
     gap: 16px;
     align-content: start;
 }
 
+/* Coloured boxes */
 .box {
     padding: 16px 18px;
     border-radius: 6px;
@@ -362,6 +409,7 @@ textarea:focus-visible {
     line-height: 1.5;
 }
 
+/* Colour of each box */
 .box-details { background-color: #e0e0ff; }
 .box-experience { background-color: #bcd0ff; }
 .box-achievements { background-color: #c8d9ff; }
@@ -414,6 +462,7 @@ textarea:focus-visible {
     text-align: center;
 }
 
+/* Section heading with a line under it */
 .section-title {
     margin: 32px 0 0;
     padding-bottom: 6px;
@@ -421,13 +470,14 @@ textarea:focus-visible {
     font-size: 16px;
 }
 
-/* List of roles */
+/* List of roles (shifts, applications, saved) */
 .row-list {
     margin: 0;
     padding: 0;
     list-style: none;
 }
 
+/* One role in a list */
 .row-item {
     display: flex;
     align-items: center;
@@ -435,6 +485,7 @@ textarea:focus-visible {
     padding: 16px 0;
 }
 
+/* Small role picture */
 .row-thumb {
     width: 64px;
     height: 64px;
@@ -446,6 +497,7 @@ img.row-thumb {
     object-fit: cover;
 }
 
+/* Role name and details */
 .row-text {
     flex: 1;
     min-width: 0;
@@ -475,6 +527,7 @@ img.row-thumb {
     color: var(--navy);
 }
 
+/* Pale red Remove button */
 .button.button-remove {
     background-color: #f3d4d2;
     color: #8f1d16;
@@ -484,7 +537,7 @@ img.row-thumb {
     background-color: #e8b9b6;
 }
 
-/* Application status labels */
+/* Application status labels: Accepted, Pending, Rejected */
 .status {
     display: inline-block;
     padding: 6px 18px;
@@ -512,12 +565,14 @@ img.row-thumb {
     border-color: #e1a8a4;
 }
 
+/* Reason a saved role is unavailable */
 .unavailable-note {
     font-size: 14px;
     color: var(--muted);
     white-space: nowrap;
 }
 
+/* Upcoming shift with its week calendar */
 .shift {
     display: flex;
     flex-wrap: wrap;
@@ -572,6 +627,7 @@ img.row-thumb {
     margin: 8px 0 0;
 }
 
+/* Message and button shown when there is nothing to list */
 .empty-state {
     padding: 36px 0 20px;
     text-align: center;
@@ -583,9 +639,9 @@ img.row-thumb {
     font-size: 14px;
 }
 
-/* Mobile */
+/* ---------- Mobile ---------- */
 
-/* Small screens */
+/* Small screens: stack everything in one column */
 @media (max-width: 768px) {
 
     .auth {
@@ -596,8 +652,7 @@ img.row-thumb {
 
     .auth > .back-button,
     .auth > .auth-image,
-    .auth > .auth-card,
-    .auth > .auth-main {
+    .auth > .auth-card {
         grid-column: 1;
         grid-row: auto;
     }
@@ -623,7 +678,7 @@ img.row-thumb {
     }
 }
 
-/* Login and sign up extras */
+/* ---------- Login and sign up extras ---------- */
 
 /* Forgot password link */
 .field-link {
@@ -633,7 +688,8 @@ img.row-thumb {
 }
 
 .field-link a {
-    color: var(--blue);
+    color: #222222;
+    text-decoration: none;
 }
 
 /* Gender options */
@@ -691,30 +747,34 @@ fieldset.radio-group {
     background-color: var(--paper);
 }
 
-/* Back button, card headings, date of birth */
+/* ---------- Back button, card headings, date of birth ---------- */
 
+/* Back button */
 .back-button {
     justify-self: start;
-    padding: 8px 18px;
-    border-radius: 8px;
-    background-color: #555555;
+    margin-left: 50px;
+    padding: 13px 30px;
+    border-radius: 10px;
+    background-color: #3f5888;
     color: white;
     text-decoration: none;
-    font-size: 14px;
+    font-size: 17px;
+    font-weight: bold;
 }
 
 .back-button:hover {
     background-color: var(--blue);
 }
 
+/* Heading inside the card */
 .card-heading {
-    margin: 0 0 14px;
+    margin: 0 0 18px;
     text-align: center;
-    font-size: 22px;
-    font-weight: 500;
+    font-size: 28px;
+    font-weight: 400;
 }
 
-/* Date of birth dropdowns */
+/* Date of birth: month, date and year dropdowns */
 fieldset.dob {
     padding: 0;
     border: none;
@@ -745,10 +805,10 @@ fieldset.dob {
 
 .dob-item select {
     width: 100%;
-    padding: 12px 10px;
+    padding: 14px 10px;
     font: inherit;
-    border: 1px solid #7b8798;
-    border-radius: 8px;
+    border: 1px solid #8a94a3;
+    border-radius: 10px;
     background-color: white;
 }
 
@@ -762,9 +822,136 @@ fieldset.dob {
     outline-offset: 2px;
 }
 
-/* Small screens */
+/* ---------- Organisation pages ---------- */
+
+/* Organisation sign up layout: no side picture, form centred, Back button at the far left */
+.auth.auth-single {
+    grid-template-columns: 1fr minmax(0, 580px) 1fr;
+    grid-template-rows: auto;
+}
+
+.auth.auth-single > .back-button { grid-column: 1; grid-row: 1; }
+.auth.auth-single > .auth-card { grid-column: 2; grid-row: 1; }
+
+/* Card without a border or padding (organisation sign up) */
+.auth-card.auth-card-plain {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+}
+
+/* Small line of text above a button, such as "Don't have an account?" */
+.card-note {
+    margin: 24px 0 10px;
+    font-size: 14px;
+}
+
+/* Short legal line, such as "By creating an account, you agree to..." */
+.fine-print {
+    margin: 0 0 20px;
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--muted);
+}
+
+.fine-print a {
+    color: #111111;
+}
+
+/* More space above a heading that follows a button */
+.button + .card-heading {
+    margin-top: 28px;
+}
+
+/* Lighter blue and dark buttons on the volunteer log in page */
+.button.button-light {
+    background-color: #4a78ad;
+}
+
+.button.button-light:hover {
+    background-color: #365b8c;
+}
+
+.button.button-dark {
+    background-color: #2b2a4c;
+}
+
+.button.button-dark:hover {
+    background-color: #55527f;
+}
+
+/* Organisation theme: purple instead of blue (add class "org" to the body) */
+body.org {
+    --navy: #2b2a4c;
+    --blue: #55527f;
+    --pale: #dcd9f0;
+    --paper: #f4f3fa;
+}
+
+body.org header,
+body.org footer {
+    background-color: #2b2a4c;
+}
+
+body.org .login-button {
+    color: #2b2a4c;
+}
+
+body.org .button:not(.button-outline):not(.button-soft) {
+    background-color: #55527f;
+}
+
+body.org .button:not(.button-outline):not(.button-soft):hover {
+    background-color: #2b2a4c;
+}
+
+/* Lighter purple button (Create an account) */
+body.org .button.button-soft {
+    background-color: #6d6896;
+    color: white;
+}
+
+body.org .button.button-soft:hover {
+    background-color: #55527f;
+}
+
+body.org .back-button {
+    background-color: #55527f;
+}
+
+/* Sign up layout: wider card, because the form is longer */
+.auth.auth-wide {
+    grid-template-columns: 37% 52%;
+    column-gap: 5%;
+}
+
+.auth.auth-wide .auth-card {
+    padding-left: 14%;
+    padding-right: 14%;
+}
+
+/* Small screens: less padding inside the card */
 @media (max-width: 768px) {
     .auth-card {
         padding: 24px 20px 28px;
+    }
+
+    .auth.auth-single,
+    .auth.auth-wide {
+        grid-template-columns: 1fr;
+    }
+
+    .auth.auth-wide .auth-card {
+        padding: 24px 20px 28px;
+    }
+
+    .back-button {
+        margin-left: 0;
+    }
+
+    .auth.auth-single > .back-button,
+    .auth.auth-single > .auth-card {
+        grid-column: 1;
+        grid-row: auto;
     }
 }

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register your organisation - Assist together</title>
+    <link rel="stylesheet" href="home/home.css">
+    <link rel="stylesheet" href="account.css">
+</head>
+
+<body class="org">
+
+    <!-- Header: logo and navigation links -->
+    <header>
+        <!-- Logo (links to the home page) -->
+        <a href="home/home.html">
+            <img src="images/logo.jpg" class="logo" alt="Assist together">
+        </a>
+
+        <nav>
+            <a href="home/home.html">Home</a>
+            <a href="explore/explore.html">Explore</a>
+            <a href="home/home.html#about">About us</a>
+            <a href="login.html" class="login-button">
+                Sign In/Up
+            </a>
+        </nav>
+    </header>
+
+    <!-- Main content -->
+    <main class="auth auth-single">
+
+        <!-- Back button -->
+        <a href="org-login.html" class="back-button">&lsaquo; Back</a>
+
+        <!-- Sign up form (no card border, no side picture) -->
+        <section class="auth-card auth-card-plain">
+            <h1>Register your organisation</h1>
+
+            <!-- Organisation sign up form -->
+            <form data-form="register" data-role="organisation" method="post" action="/org/register"
+                  enctype="multipart/form-data" novalidate>
+
+                <!-- Your name -->
+                <div class="field">
+                    <label for="name">Your name</label>
+                    <input id="name" name="name" type="text"
+                           placeholder="Enter your name" autocomplete="name" required>
+                </div>
+
+                <!-- Your email address -->
+                <div class="field">
+                    <label for="email">Your email address</label>
+                    <input id="email" name="email" type="email"
+                           placeholder="Enter your email address" autocomplete="email" required>
+                </div>
+
+                <!-- Organisation or group name -->
+                <div class="field">
+                    <label for="org-name">Your organisation or group</label>
+                    <input id="org-name" name="org_name" type="text"
+                           placeholder="Enter your group"
+                           data-hint="group-hint" aria-describedby="group-hint" required>
+                    <p class="hint" id="group-hint">Please list your organisation or group here.</p>
+                </div>
+
+                <!-- Charity or registration number (optional, helps us verify the organisation) -->
+                <div class="field">
+                    <label for="reg-number">Charity or registration number <span class="optional">(optional)</span></label>
+                    <input id="reg-number" name="reg_number" type="text"
+                           data-hint="reg-hint" aria-describedby="reg-hint">
+                    <p class="hint" id="reg-hint">If you have one, it helps us verify your organisation faster.</p>
+                </div>
+
+                <!-- Password with show / hide button -->
+                <div class="field">
+                    <div class="field-head">
+                        <label for="password">Password</label>
+                        <button type="button" class="toggle-password"
+                                data-target="password" aria-pressed="false">
+                        <!-- Eye icon shown while the password is hidden -->
+                            <span class="icon-show" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </span>
+                        <!-- Eye icon shown while the password is visible -->
+                            <span class="icon-hide" aria-hidden="true" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            </span>
+                            <span class="toggle-label">Show</span>
+                        </button>
+                    </div>
+                    <input id="password" name="password" type="password"
+                           placeholder="Enter your password" autocomplete="new-password"
+                           data-hint="password-hint" aria-describedby="password-hint" required>
+                    <!-- Password rules shown under the field -->
+                    <p class="hint" id="password-hint">
+                        Use 8 or more characters with a letter, a number and a symbol (for example @, # or *).
+                    </p>
+                </div>
+
+                <!-- Re-enter password with show / hide button -->
+                <div class="field">
+                    <div class="field-head">
+                        <label for="confirm-password">Enter your password again</label>
+                        <button type="button" class="toggle-password"
+                                data-target="confirm-password" aria-pressed="false">
+                            <span class="icon-show" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            </span>
+                            <span class="icon-hide" aria-hidden="true" hidden>
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                            </span>
+                            <span class="toggle-label">Show</span>
+                        </button>
+                    </div>
+                    <input id="confirm-password" name="confirm_password" type="password"
+                           placeholder="Enter your password" autocomplete="new-password"
+                           data-hint="confirm-hint" aria-describedby="confirm-hint" required>
+                    <p class="hint" id="confirm-hint">Type the same password again.</p>
+                </div>
+
+                <!-- Profile picture (optional) -->
+                <div class="field">
+                    <label for="photo">Select a profile picture <span class="optional">(optional)</span></label>
+                    <input id="photo" name="photo" type="file" accept="image/png, image/jpeg">
+                </div>
+
+                <!-- Marketing checkbox (left unticked on purpose: people should choose to agree) -->
+                <div class="field field-check">
+                    <input id="marketing" name="marketing" type="checkbox">
+                    <label for="marketing">
+                        Share my registration data with our content providers for marketing purposes. (optional)
+                    </label>
+                </div>
+
+                <!-- Terms line -->
+                <p class="fine-print">
+                    By creating an account, you agree to the <a href="#">Terms of use</a>
+                    and <a href="#">Privacy policy</a>.
+                </p>
+
+                <!-- Sign up button -->
+                <button type="submit" class="button button-full">Sign up</button>
+            </form>
+
+            <!-- Link to the organisation log in page -->
+            <p class="switch">
+                Already have an account? <a href="org-login.html">Log in</a>
+            </p>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Assist together.
+            All rights reserved.</p>
+
+        <p>Home | Explore | About us</p>
+    </footer>
+
+    <!-- Script: form checks, accounts and page protection -->
+    <script src="account.js"></script>
+</body>
+</html>
