@@ -6,7 +6,7 @@
 // fetch() calls to the server. Nothing else needs to change.
 
 const STORAGE_KEY = "assist-together-opportunities";
-const PLACEHOLDER_IMAGE = "images/opportunity-1.jpg";
+const PLACEHOLDER_IMAGE = "https://cdn-icons-png.flaticon.com/512/4994/4994354.png";
 
 // the opportunities that are there the first time the page is opened
 const SAMPLE_OPPORTUNITIES = [
@@ -17,7 +17,7 @@ const SAMPLE_OPPORTUNITIES = [
         spaces: 10,
         taken: 9,
         datetime: "2026-12-12T10:00",
-        image: "images/opportunity-1.jpg",
+        image: "https://cdn-icons-png.flaticon.com/512/8615/8615819.png",
         status: "published"
     },
     {
@@ -27,7 +27,7 @@ const SAMPLE_OPPORTUNITIES = [
         spaces: 10,
         taken: 6,
         datetime: "2026-12-15T14:00",
-        image: "images/opportunity-2.jpg",
+        image: "https://cdn-icons-png.flaticon.com/512/16848/16848741.png",
         status: "published"
     },
     {
@@ -37,7 +37,7 @@ const SAMPLE_OPPORTUNITIES = [
         spaces: 10,
         taken: 4,
         datetime: "2026-12-20T09:30",
-        image: "images/opportunity-3.jpg",
+        image: "https://cdn-icons-png.flaticon.com/512/6205/6205309.png",
         status: "published"
     },
     {
@@ -47,7 +47,7 @@ const SAMPLE_OPPORTUNITIES = [
         spaces: 10,
         taken: 8,
         datetime: "2026-12-18T16:00",
-        image: "images/opportunity-4.jpg",
+        image: "https://cdn-icons-png.flaticon.com/512/8832/8832880.png",
         status: "published"
     }
 ];
