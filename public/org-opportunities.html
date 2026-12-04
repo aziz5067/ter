@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunities - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="org">
+    <header id="site-header"></header>
+
+    <main id="main" class="dash">
+        <div id="area-head"></div>
+
+        <section aria-labelledby="pub-title">
+            <h2 class="section-title" id="pub-title">Published opportunities</h2>
+            <div class="panel" id="published-panel">
+                <ul class="row-list" id="published-list"></ul>
+                <p class="empty-state" id="published-empty" hidden>No opportunities posted</p>
+            </div>
+        </section>
+
+        <button type="button" class="btn btn-wide" id="new-listing">List new opportunities</button>
+
+        <section aria-labelledby="draft-title">
+            <h2 class="section-title" id="draft-title">Listing drafts</h2>
+            <ul class="row-list" id="draft-list"></ul>
+            <p class="empty-state" id="draft-empty" hidden>No saved drafts</p>
+        </section>
+
+        <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+    </main>
+
+    <dialog class="dialog wide" id="dlg-listing" aria-labelledby="listing-title">
+        <div class="dialog-box">
+            <button type="button" class="dialog-close" aria-label="Close">&times;</button>
+            <h2 id="listing-title">List new opportunity</h2>
+
+            <form id="listing-form" novalidate>
+                <p class="form-banner" role="alert" hidden></p>
+
+                <div class="field">
+                    <label for="f-title">Volunteer title</label>
+                    <input id="f-title" name="title" type="text" maxlength="80">
+                </div>
+
+                <fieldset class="field" data-field="categories">
+                    <legend>Categories (choose at least one to post)</legend>
+                    <div class="check-group" id="f-categories"></div>
+                </fieldset>
+
+                <div class="field">
+                    <label for="f-description">Role description</label>
+                    <textarea id="f-description" name="description" maxlength="2000"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="f-lookFor">What you look for <span class="optional">(one per line, optional)</span></label>
+                    <textarea id="f-lookFor" name="lookFor"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="f-commitment">Commitment <span class="optional">(one per line)</span></label>
+                    <textarea id="f-commitment" name="commitment"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="f-skills">Skills volunteers will gain <span class="optional">(one per line, optional)</span></label>
+                    <textarea id="f-skills" name="skills"></textarea>
+                </div>
+
+                <div class="field">
+                    <label for="f-skillsWanted">Skills you look for <span class="optional">(separate with commas)</span></label>
+                    <input id="f-skillsWanted" name="skillsWanted" type="text" placeholder="For example: gardening, teamwork" aria-describedby="sw-hint">
+                    <p class="hint" id="sw-hint">Shown next to each applicant, so you can see who matches.</p>
+                </div>
+
+                <div class="field">
+                    <label for="f-level">Experience needed</label>
+                    <select id="f-level" name="level"></select>
+                </div>
+                <div class="field">
+                    <label for="f-groupType">Who can volunteer</label>
+                    <select id="f-groupType" name="groupType"></select>
+                </div>
+                <div class="field">
+                    <label for="f-payment">Volunteer type</label>
+                    <select id="f-payment" name="payment"></select>
+                </div>
+                <div class="field">
+                    <label for="f-note">Extra note <span class="optional">(optional)</span></label>
+                    <input id="f-note" name="note" type="text" maxlength="200" placeholder="For example: Saturday mornings, children welcome with an adult">
+                </div>
+
+                <div class="field">
+                    <label for="f-location">Area</label>
+                    <input id="f-location" name="location" type="text" maxlength="80" placeholder="For example: Ouseburn, Newcastle">
+                </div>
+                <div class="field">
+                    <label for="f-address">Full address <span class="optional">(used for the map)</span></label>
+                    <input id="f-address" name="address" type="text" maxlength="200" autocomplete="off">
+                </div>
+                <div class="field">
+                    <label for="f-places">Available spaces</label>
+                    <input id="f-places" name="places" type="number" min="1" max="500">
+                </div>
+                <div class="field">
+                    <label for="f-deadline">Application deadline</label>
+                    <input id="f-deadline" name="deadline" type="date">
+                </div>
+
+                <fieldset class="field" data-field="slots">
+                    <legend>Sessions (date, start and end time)</legend>
+                    <div id="f-slots"></div>
+                    <button type="button" class="btn btn-small btn-light btn-square" id="add-slot">Add another session</button>
+                </fieldset>
+
+                <div class="field">
+                    <label for="f-email">Contact email <span class="optional">(defaults to your account email)</span></label>
+                    <input id="f-email" name="email" type="email">
+                </div>
+                <div class="field">
+                    <label for="f-telephone">Contact telephone <span class="optional">(optional)</span></label>
+                    <input id="f-telephone" name="telephone" type="text" maxlength="20">
+                </div>
+
+                <div class="field">
+                    <label for="f-image">Picture</label>
+                    <select id="f-image" name="image"></select>
+                </div>
+                <div class="field">
+                    <label for="f-upload">Or upload your own picture <span class="optional">(PNG or JPEG)</span></label>
+                    <input id="f-upload" name="upload" type="file" accept="image/png, image/jpeg">
+                </div>
+
+                <div class="dialog-actions" id="form-buttons"></div>
+            </form>
+        </div>
+    </dialog>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/org-opportunities.js"></script>
+</body>
+</html>
