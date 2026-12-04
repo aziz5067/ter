@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register your organisation - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class=org>
+    <header id="site-header"></header>
+
+    <main id="main" class="auth single">
+        <a href="/org-login.html" class="back-button" data-back="/org-login.html">&lsaquo; Back</a>
+
+        <section class="auth-card">
+            <h1>Register your organisation</h1>
+
+            <form data-form="register" data-role="organisation" novalidate>
+                <p class="form-banner" role="alert" hidden></p>
+
+                <div class="field">
+                    <label for="name">Your name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Your email address</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+
+                <div class="field">
+                    <label for="org-name">Your organisation or group</label>
+                    <input id="org-name" name="orgName" type="text" maxlength="100" required>
+                </div>
+
+                <div class="field">
+                    <label for="reg-number">Charity or registration number <span class="optional">(optional)</span></label>
+                    <input id="reg-number" name="regNumber" type="text" maxlength="30" aria-describedby="reg-hint">
+                    <p class="hint" id="reg-hint">If you have one, it helps us verify your organisation.</p>
+                </div>
+
+                <div class="field" data-password>
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint" required>
+                    <p class="hint" id="password-hint">Use 8 or more characters with a letter, a number and a symbol (for example @, # or *).</p>
+                </div>
+
+                <div class="field" data-password>
+                    <label for="confirm-password">Enter your password again</label>
+                    <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
+                </div>
+
+                <div class="field">
+                    <label for="photo">Select a profile picture <span class="optional">(optional)</span></label>
+                    <input id="photo" name="photo" type="file" accept="image/png, image/jpeg">
+                </div>
+
+                <div class="field field-check">
+                    <input id="marketing" name="marketing" type="checkbox">
+                    <label for="marketing">Share my registration data with our content providers for marketing purposes. (optional)</label>
+                </div>
+
+                <div class="captcha-box">
+                    <p class="captcha-q" id="captcha-q">Loading a quick question...</p>
+                    <div class="field">
+                        <label for="captcha-answer">Your answer (this shows you're not a robot)</label>
+                        <input id="captcha-answer" name="captcha" type="text" inputmode="numeric" autocomplete="off" required>
+                    </div>
+                </div>
+
+                <div class="field field-check">
+                    <input id="terms" name="terms" type="checkbox" required>
+                    <label for="terms">I agree to the <a href="/terms.html">Terms of use</a> and <a href="/privacy.html">Privacy policy</a>.</label>
+                </div>
+
+                <button type="submit" class="btn btn-full">Sign up</button>
+            </form>
+
+            <p class="switch">Already have an account? <a href="/org-login.html">Log in</a></p>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

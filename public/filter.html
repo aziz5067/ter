@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search results - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main id="main">
+        <div class="wrap">
+            <div class="results-head">
+                <a href="/explore.html" class="back-button" data-back="/explore.html">&#10094; Back</a>
+                <form class="search-bar on-page" id="search-form" role="search">
+                    <div class="search-field">
+                        <input type="search" id="keyword" name="keyword" placeholder="Job title, keywords or organisations" aria-label="Job title, keywords or organisations">
+                    </div>
+                    <div class="search-field">
+                        <input type="text" id="location" name="location" placeholder="City or postcode" aria-label="City or postcode">
+                    </div>
+                    <button type="submit">Find event</button>
+                </form>
+            </div>
+
+            <h1 class="results-title" id="results-title">Results for all opportunities</h1>
+
+            <div class="filter-layout">
+                <aside class="sidebar" aria-label="Filters">
+                    <h3>&#9783; Filters</h3>
+                    <form id="filters">
+                        <details open>
+                            <summary>Category</summary>
+                            <div id="category-filters"></div>
+                        </details>
+                        <details>
+                            <summary>Experience</summary>
+                            <div id="level-filters"></div>
+                        </details>
+                        <details>
+                            <summary>Who can volunteer</summary>
+                            <div id="type-filters"></div>
+                        </details>
+                        <details>
+                            <summary>Availability</summary>
+                            <label><input type="checkbox" name="available" value="1"> Only roles with spaces left</label>
+                        </details>
+                    </form>
+                </aside>
+
+                <section aria-label="Results">
+                    <p class="result-count" id="result-count" role="status" aria-live="polite"></p>
+                    <div class="active-filters" id="active-filters"></div>
+                    <div class="card-grid two" id="results"></div>
+                    <p class="empty-note" id="no-results" hidden>No matching opportunities found. Try removing a filter or searching for something else.</p>
+                    <p class="empty-note error" id="load-error" hidden></p>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/filter.js"></script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisation dashboard - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="org">
+    <header id="site-header"></header>
+
+    <main id="main" class="dash">
+        <div id="area-head"></div>
+
+        <section class="stats" aria-label="Summary" id="stats"></section>
+
+        <section aria-labelledby="recent-title">
+            <div class="block-head">
+                <h2 id="recent-title">Recent applicants</h2>
+                <a href="/org-applications.html" class="btn btn-small btn-square">View all</a>
+            </div>
+            <div class="panel" id="recent"></div>
+        </section>
+
+        <section aria-labelledby="listed-title">
+            <div class="block-head">
+                <h2 id="listed-title">Opportunities listed</h2>
+                <a href="/org-opportunities.html" class="btn btn-small btn-square">View all</a>
+            </div>
+            <ul class="org-grid" id="listed"></ul>
+            <p class="empty-state" id="listed-empty" hidden>You have no opportunities listed</p>
+        </section>
+
+        <a href="/org-opportunities.html?new=1" class="btn btn-wide">List new opportunities</a>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/org-dashboard.js"></script>
+</body>
+</html>
