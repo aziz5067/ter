@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Assist together</title>
+    <link rel="stylesheet" href="home.css">
+    <link rel="stylesheet" href="organisation.css">
+</head>
+
+<body class="org-page">
+
+    <!-- logo bar, no public links because the organisation is logged in -->
+    <header>
+        <a href="home.html">
+            <img src="images/logo.jpg" class="logo" alt="Assist together">
+        </a>
+    </header>
+
+    <main class="org">
+
+        <!-- organisation picture, greeting and logout -->
+        <section class="org-welcome">
+            <img src="images/organisation-avatar.jpg" class="org-avatar" alt="">
+
+            <div class="org-welcome-text">
+                <h1>Welcome back, [organisation]</h1>
+                <p>Manage your opportunity listings and applicants</p>
+            </div>
+
+            <a href="login.html" class="button">Logout</a>
+        </section>
+
+        <!-- organisation pages -->
+        <nav class="org-tabs" aria-label="Organisation pages">
+            <a href="organisation-dashboard.html" class="is-current" aria-current="page">Dashboard</a>
+            <a href="opportunity-management.html">Opportunities</a>
+            <a href="application-management.html">Application Management</a>
+        </nav>
+
+        <!-- summary numbers, the first one is counted by organisation.js -->
+        <section class="org-stats" aria-label="Summary">
+            <div class="org-stat">
+                <p class="org-stat-label">Number of active opportunity listed</p>
+                <p class="org-stat-number" data-count="opportunities">0</p>
+            </div>
+
+            <div class="org-stat">
+                <p class="org-stat-label">Number of new applicants</p>
+                <p class="org-stat-number">7</p>
+            </div>
+
+            <div class="org-stat">
+                <p class="org-stat-label">Pending Application</p>
+                <p class="org-stat-number">3</p>
+            </div>
+
+            <div class="org-stat">
+                <p class="org-stat-label">Organisation rating</p>
+                <p class="org-stat-number">4.6</p>
+            </div>
+        </section>
+
+        <!-- recent applicants -->
+        <section class="org-block">
+            <div class="org-block-head">
+                <h2>Recent Applicants</h2>
+                <a href="application-management.html" class="button">View all</a>
+            </div>
+
+            <ul class="applicant-list">
+
+                <!-- one applicant row -->
+                <li class="applicant">
+                    <span class="applicant-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19a6 6 0 0 1 11 0"/></svg>
+                    </span>
+
+                    <div class="applicant-name">
+                        <p class="applicant-person">Sara Ahmed</p>
+                        <p class="applicant-role">Community garden helper</p>
+                    </div>
+
+                    <p class="applicant-time">Applied 2 hours ago</p>
+
+                    <span class="status">Pending</span>
+
+                    <a href="applicant-details.html" class="button">Review</a>
+                </li>
+
+                <li class="applicant">
+                    <span class="applicant-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19a6 6 0 0 1 11 0"/></svg>
+                    </span>
+
+                    <div class="applicant-name">
+                        <p class="applicant-person">Tom Reilly</p>
+                        <p class="applicant-role">Food bank assistant</p>
+                    </div>
+
+                    <p class="applicant-time">Applied 5 hours ago</p>
+
+                    <span class="status">Pending</span>
+
+                    <a href="applicant-details.html" class="button">Review</a>
+                </li>
+
+                <li class="applicant">
+                    <span class="applicant-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19a6 6 0 0 1 11 0"/></svg>
+                    </span>
+
+                    <div class="applicant-name">
+                        <p class="applicant-person">Marta Lopez</p>
+                        <p class="applicant-role">Beach clean volunteer</p>
+                    </div>
+
+                    <p class="applicant-time">Applied yesterday</p>
+
+                    <span class="status">Pending</span>
+
+                    <a href="applicant-details.html" class="button">Review</a>
+                </li>
+
+                <li class="applicant">
+                    <span class="applicant-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="10" r="3"/><path d="M6.5 19a6 6 0 0 1 11 0"/></svg>
+                    </span>
+
+                    <div class="applicant-name">
+                        <p class="applicant-person">Daniel Okafor</p>
+                        <p class="applicant-role">Reading buddy</p>
+                    </div>
+
+                    <p class="applicant-time">Applied 2 days ago</p>
+
+                    <span class="status status-accepted">Accepted</span>
+
+                    <a href="applicant-details.html" class="button">Review</a>
+                </li>
+
+            </ul>
+        </section>
+
+        <!-- opportunities listed: the cards are written by organisation.js -->
+        <section class="org-block">
+            <div class="org-block-head">
+                <h2>Opportunities listed</h2>
+                <a href="opportunity-management.html" class="button">View all</a>
+            </div>
+
+            <ul class="opportunity-grid" data-list="opportunities"></ul>
+        </section>
+
+        <!-- opens the dialog below -->
+        <button type="button" class="button button-wide" data-open-dialog="post-opportunity">
+            List new opportunities
+        </button>
+
+    </main>
+
+    <!-- list new opportunity dialog -->
+    <dialog id="post-opportunity" class="org-dialog">
+
+        <!-- method="dialog" closes the dialog without sending anything -->
+        <form method="dialog" class="dialog-close-form">
+            <button type="submit" class="dialog-close" aria-label="Close">X</button>
+        </form>
+
+        <h2>List New Opportunity</h2>
+
+        <form data-form="opportunity" novalidate>
+
+            <!-- title -->
+            <div class="field">
+                <label for="title">Volunteer Title</label>
+                <input id="title" name="title" type="text"
+                       placeholder="Enter the volunteer title" required>
+            </div>
+
+            <!-- location -->
+            <div class="field">
+                <label for="location">Location</label>
+                <input id="location" name="location" type="text"
+                       placeholder="Enter the Location" required>
+            </div>
+
+            <!-- available spaces -->
+            <div class="field">
+                <label for="spaces">Available spaces</label>
+                <input id="spaces" name="spaces" type="number" min="1"
+                       placeholder="Number of spaces available" required>
+            </div>
+
+            <!-- date and time -->
+            <div class="field">
+                <label for="datetime">Date and Time</label>
+                <input id="datetime" name="datetime" type="datetime-local" required>
+            </div>
+
+            <!-- role description -->
+            <div class="field">
+                <label for="description">Role Description</label>
+                <input id="description" name="description" type="text"
+                       placeholder="Role description" required>
+            </div>
+
+            <!-- commitments -->
+            <div class="field">
+                <label for="commitments">Commitments</label>
+                <input id="commitments" name="commitments" type="text"
+                       placeholder="What applicants are expected to do">
+            </div>
+
+            <!-- volunteer type -->
+            <div class="field">
+                <label for="type">Volunteer type</label>
+                <select id="type" name="type">
+                    <option value="unpaid">Unpaid</option>
+                    <option value="expenses">Expenses covered</option>
+                </select>
+            </div>
+
+            <!-- skills -->
+            <div class="field">
+                <label for="skills">What skills you look for</label>
+                <input id="skills" name="skills" type="text"
+                       placeholder="List skills required">
+            </div>
+
+            <!-- cover image -->
+            <div class="field">
+                <label for="cover">Select an image cover</label>
+                <input id="cover" name="cover" type="file" accept="image/png, image/jpeg">
+            </div>
+
+            <!-- shown by organisation.js when a required field is empty -->
+            <p class="form-error" data-error hidden></p>
+
+            <!-- the value tells organisation.js which button was pressed -->
+            <button type="submit" name="action" value="post" class="button button-full">
+                Post opportunity
+            </button>
+
+            <button type="submit" name="action" value="draft" class="button button-full button-soft">
+                Save as Draft
+            </button>
+        </form>
+
+    </dialog>
+
+    <!-- footer -->
+    <footer>
+        <p>&copy; 2026 Assist together.
+            All rights reserved.</p>
+
+        <p>Home | Explore | About us</p>
+    </footer>
+
+    <script src="organisation.js"></script>
+</body>
+</html>

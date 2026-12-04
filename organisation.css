@@ -1,0 +1,534 @@
+/* styles for the organisation pages */
+/* everything is written under .org-page so these rules only apply to these
+   pages and do not change the volunteer side of the website */
+
+:root {
+    --org-navy: #343550;
+    --org-purple: #6b6490;
+    --org-purple-dark: #565077;
+    --org-soft: #8a84ad;
+    --org-lilac: #eceefa;
+    --org-border: #d6d6e3;
+    --org-muted: #6a6a80;
+    --org-green: #2f6b3a;
+    --org-green-light: #dceddf;
+    --org-red: #9a2f3a;
+    --org-red-light: #f7dcdf;
+}
+
+.org-page {
+    margin: 0;
+    color: var(--org-navy);
+    background: #fff;
+}
+
+/* dark bar with the logo */
+.org-page header {
+    display: flex;
+    align-items: center;
+    background: var(--org-navy);
+    padding: 10px 24px;
+}
+
+.org-page header .logo {
+    height: 28px;
+    width: auto;
+}
+
+/* page layout */
+.org {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 16px 48px;
+}
+
+/* picture, greeting and logout */
+.org-welcome {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 24px 0 16px;
+}
+
+.org-avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+/* takes the free space so logout is pushed to the right */
+.org-welcome-text {
+    flex: 1;
+}
+
+.org-welcome-text h1 {
+    margin: 0;
+    font-size: 1.7rem;
+    line-height: 1.2;
+}
+
+.org-welcome-text p {
+    margin: 6px 0 0;
+    color: var(--org-navy);
+}
+
+/* tabs with a line above and below, like the wireframe */
+.org-tabs {
+    display: flex;
+    border-top: 1px solid var(--org-border);
+    border-bottom: 1px solid var(--org-border);
+    margin-bottom: 28px;
+}
+
+.org-tabs a {
+    flex: 1;
+    padding: 12px 10px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--org-navy);
+    border-left: 1px solid var(--org-border);
+}
+
+.org-tabs a:first-child {
+    border-left: none;
+}
+
+.org-tabs a:hover {
+    background: var(--org-lilac);
+}
+
+/* the page the user is on */
+.org-tabs .is-current {
+    font-weight: 700;
+}
+
+/* the four summary boxes */
+.org-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    background: var(--org-lilac);
+    padding: 20px;
+    margin-bottom: 36px;
+}
+
+.org-stat {
+    background: #fff;
+    border: 1px solid var(--org-border);
+    border-radius: 12px;
+    padding: 18px 16px;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.org-stat-label {
+    margin: 0;
+    font-size: 0.9rem;
+    color: var(--org-muted);
+}
+
+.org-stat-number {
+    margin: 10px 0 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+}
+
+/* a block of content with a heading */
+.org-block {
+    margin-bottom: 40px;
+}
+
+.org-block h2 {
+    font-size: 1.05rem;
+    margin: 0 0 12px;
+}
+
+/* heading on the left, "view all" on the right */
+.org-block-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 12px;
+}
+
+.org-block-head h2 {
+    margin: 0;
+}
+
+/* lists without bullets */
+.org-page .applicant-list,
+.org-page .opportunity-grid,
+.org-page .listing-list {
+    list-style: none;
+    margin: 0 0 20px;
+    padding: 8px 16px;
+    background: var(--org-lilac);
+}
+
+/* shown when there is nothing saved yet */
+.list-empty {
+    padding: 24px 8px;
+    text-align: center;
+    color: var(--org-muted);
+}
+
+/* one applicant row */
+.applicant {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 8px;
+    border-bottom: 1px solid var(--org-border);
+}
+
+.applicant:last-child {
+    border-bottom: none;
+}
+
+/* every other row is white, like the wireframe */
+.applicant:nth-child(odd) {
+    background: #fff;
+}
+
+.applicant-icon {
+    width: 30px;
+    height: 30px;
+    color: var(--org-navy);
+    flex-shrink: 0;
+}
+
+.applicant-icon svg {
+    width: 100%;
+    height: 100%;
+}
+
+.applicant-name {
+    flex: 1;
+    min-width: 150px;
+}
+
+.applicant-person {
+    margin: 0;
+    font-weight: 700;
+}
+
+.applicant-role,
+.applicant-time {
+    margin: 2px 0 0;
+    font-size: 0.9rem;
+}
+
+.applicant-role {
+    color: var(--org-muted);
+}
+
+/* status chips */
+.status {
+    display: inline-block;
+    min-width: 90px;
+    padding: 8px 14px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid var(--org-border);
+    border-radius: 6px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.status-accepted,
+.status-published {
+    background: var(--org-green-light);
+    border-color: var(--org-green-light);
+    color: var(--org-green);
+    border-radius: 999px;
+}
+
+.status-closed {
+    background: var(--org-red-light);
+    border-color: var(--org-red-light);
+    color: var(--org-red);
+    border-radius: 999px;
+}
+
+/* opportunity cards, two per row */
+.opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px 28px;
+    padding: 20px;
+}
+
+.opportunity {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+/* a line between the two columns */
+.opportunity:nth-child(odd) {
+    border-right: 1px solid var(--org-border);
+    padding-right: 28px;
+}
+
+.opportunity-image,
+.listing-image {
+    width: 64px;
+    height: 64px;
+    object-fit: cover;
+    border-radius: 4px;
+    background: var(--org-border);
+    flex-shrink: 0;
+}
+
+.opportunity-text,
+.listing-text {
+    flex: 1;
+}
+
+.opportunity-name,
+.listing-name {
+    margin: 0;
+    font-weight: 600;
+}
+
+.opportunity-detail,
+.listing-detail {
+    margin: 1px 0 0;
+    font-size: 0.85rem;
+    color: var(--org-muted);
+}
+
+/* how many places are taken */
+.places {
+    border: 1px solid var(--org-border);
+    background: #fff;
+    border-radius: 999px;
+    padding: 6px 18px;
+    font-size: 0.85rem;
+    white-space: nowrap;
+}
+
+/* published listings and drafts */
+.listing {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px 8px;
+    border-bottom: 1px solid var(--org-border);
+}
+
+.listing:last-child {
+    border-bottom: none;
+}
+
+.listing-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* buttons */
+.org-page .button {
+    display: inline-block;
+    background: var(--org-purple);
+    color: #fff;
+    border: 1px solid var(--org-purple);
+    border-radius: 6px;
+    padding: 9px 20px;
+    font: inherit;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.org-page .button:hover {
+    background: var(--org-purple-dark);
+    border-color: var(--org-purple-dark);
+}
+
+/* lighter purple, for the second choice */
+.org-page .button-soft {
+    background: var(--org-soft);
+    border-color: var(--org-soft);
+}
+
+.org-page .button-soft:hover {
+    background: var(--org-purple);
+    border-color: var(--org-purple);
+}
+
+/* white button with a border */
+.org-page .button-light {
+    background: #fff;
+    color: var(--org-navy);
+    border-color: var(--org-border);
+}
+
+.org-page .button-light:hover {
+    background: var(--org-lilac);
+    border-color: var(--org-border);
+}
+
+/* delete and other actions that remove things */
+.org-page .button-danger {
+    background: var(--org-red-light);
+    color: var(--org-red);
+    border-color: var(--org-red-light);
+    padding: 4px 16px;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    border-radius: 999px;
+}
+
+.org-page .button-danger:hover {
+    background: var(--org-red);
+    border-color: var(--org-red);
+    color: #fff;
+}
+
+/* the wide button under the lists */
+.org-page .button-wide {
+    display: block;
+    margin: 24px auto 0;
+    min-width: 300px;
+    padding: 14px 20px;
+}
+
+.org-page .button-full {
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 13px 20px;
+    border-radius: 8px;
+}
+
+/* keyboard users need to see where they are */
+.org-page .button:focus-visible,
+.org-tabs a:focus-visible,
+.org-dialog :focus-visible {
+    outline: 3px solid var(--org-purple);
+    outline-offset: 2px;
+}
+
+/* the list new opportunity dialog */
+.org-dialog {
+    width: min(520px, 92vw);
+    border: none;
+    border-radius: 6px;
+    padding: 12px 40px 36px;
+    color: var(--org-navy);
+}
+
+/* the grey layer behind the dialog */
+.org-dialog::backdrop {
+    background: rgba(52, 53, 80, 0.45);
+}
+
+.org-dialog h2 {
+    margin: 0 0 24px;
+    text-align: center;
+    font-size: 1.5rem;
+}
+
+/* the X sits in the top right corner */
+.dialog-close-form {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.dialog-close {
+    background: none;
+    border: none;
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1;
+    cursor: pointer;
+    color: var(--org-navy);
+    padding: 4px;
+}
+
+/* form fields inside the dialog */
+.org-dialog .field {
+    margin-bottom: 16px;
+}
+
+.org-dialog label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    color: var(--org-muted);
+}
+
+.org-dialog input[type="text"],
+.org-dialog input[type="number"],
+.org-dialog input[type="datetime-local"],
+.org-dialog select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 11px 14px;
+    border: 1px solid var(--org-border);
+    border-radius: 8px;
+    font: inherit;
+    color: var(--org-navy);
+    background: #fff;
+}
+
+.org-dialog input[type="file"] {
+    font: inherit;
+}
+
+/* message shown when something required is missing */
+.form-error {
+    margin: 12px 0 0;
+    padding: 10px 14px;
+    background: var(--org-red-light);
+    color: var(--org-red);
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+/* dark footer */
+.org-page footer {
+    background: var(--org-navy);
+    color: #fff;
+    text-align: center;
+    padding: 20px 16px;
+    font-size: 0.8rem;
+}
+
+.org-page footer p {
+    margin: 2px 0;
+}
+
+/* smaller screens: one column instead of four or two */
+@media (max-width: 760px) {
+    .org-stats,
+    .opportunity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .opportunity:nth-child(odd) {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .org-welcome,
+    .applicant,
+    .listing {
+        flex-wrap: wrap;
+    }
+
+    .org-tabs {
+        flex-wrap: wrap;
+    }
+
+    .org-page .button-wide {
+        width: 100%;
+        min-width: 0;
+    }
+}
