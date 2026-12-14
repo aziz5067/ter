@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Become a volunteer - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main id="main" class="auth wide">
+        <a href="/login.html" class="back-button" data-back="/login.html">&lsaquo; Back</a>
+        <img src="/images/login-volunteers.jpg" class="auth-image" alt="">
+
+        <section class="auth-card">
+            <h1>Become a volunteer</h1>
+
+            <form data-form="register" data-role="volunteer" novalidate>
+                <p class="form-banner" role="alert" hidden></p>
+
+                <div class="field">
+                    <label for="name">Name</label>
+                    <input id="name" name="name" type="text" autocomplete="name" required>
+                </div>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+
+                <div class="field" data-password>
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="new-password" aria-describedby="password-hint" required>
+                    <p class="hint" id="password-hint">At least 8 characters, with a letter, a number and a symbol (for example @, # or *).</p>
+                </div>
+
+                <div class="field" data-password>
+                    <label for="confirm-password">Enter password again</label>
+                    <input id="confirm-password" name="confirmPassword" type="password" autocomplete="new-password" required>
+                </div>
+
+                <fieldset class="field dob" data-field="dob">
+                    <legend>What's your date of birth?</legend>
+                    <div class="dob-row">
+                        <div><label for="dob-month">Month</label><select id="dob-month" name="dobMonth" data-dob="month"></select></div>
+                        <div><label for="dob-day">Date</label><select id="dob-day" name="dobDay" data-dob="day"></select></div>
+                        <div><label for="dob-year">Year</label><select id="dob-year" name="dobYear" data-dob="year"></select></div>
+                    </div>
+                    <p class="hint">We use this to work out your age for organisations. Nobody else sees your date of birth.</p>
+                </fieldset>
+
+                <div class="field">
+                    <label for="skills">Your skills and experience <span class="optional">(optional)</span></label>
+                    <input id="skills" name="skills" type="text" placeholder="For example: first aid, cooking, teaching" maxlength="300" aria-describedby="skills-hint">
+                    <p class="hint" id="skills-hint">Separate skills with commas. We use them to suggest roles for you.</p>
+                </div>
+
+                <div class="field">
+                    <label for="photo">Select a profile picture <span class="optional">(optional)</span></label>
+                    <input id="photo" name="photo" type="file" accept="image/png, image/jpeg">
+                </div>
+
+                <div class="field field-check">
+                    <input id="terms" name="terms" type="checkbox" required>
+                    <label for="terms">By creating an account, I agree to the <a href="/terms.html">Terms of use</a> and <a href="/privacy.html">Privacy policy</a>.</label>
+                </div>
+
+                <button type="submit" class="btn btn-full">Create an account</button>
+            </form>
+
+            <p class="switch">Already have an account? <a href="/login.html" data-keep-next>Log in</a></p>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organisation sign in - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class=org>
+    <header id="site-header"></header>
+
+    <main id="main" class="auth">
+        <a href="/login.html" class="back-button" data-back="/login.html">&lsaquo; Back</a>
+        <img src="/images/login-organisation.jpg" class="auth-image" alt="">
+
+        <section class="auth-card">
+            <h1>Organisation sign in to recruit volunteers</h1>
+
+            <form data-form="login" data-role="organisation" novalidate>
+                <p class="form-banner" role="alert" hidden></p>
+
+                <div class="field">
+                    <label for="email">Email</label>
+                    <input id="email" name="email" type="email" autocomplete="email" required>
+                </div>
+
+                <div class="field" data-password>
+                    <label for="password">Password</label>
+                    <input id="password" name="password" type="password" autocomplete="current-password" required>
+                    <p class="hint"><a href="/forgot-password.html">Forgot password?</a></p>
+                </div>
+
+                <button type="submit" class="btn btn-full">Log in</button>
+                <p class="hint">By logging in, you agree to our <a href="/terms.html">Terms of use</a> and <a href="/privacy.html">Privacy policy</a>.</p>
+            </form>
+
+            <p class="divider"><span>OR</span></p>
+            <p class="card-note">Don't have an account?</p>
+            <a href="/org-signup.html" class="btn btn-soft btn-full">Create an account</a>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/auth.js"></script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Application management - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="org">
+    <header id="site-header"></header>
+
+    <main id="main" class="dash">
+        <div id="area-head"></div>
+
+        <h2 class="section-title">Volunteer applications</h2>
+        <div class="chips" id="chips" role="group" aria-label="Filter applications by status"></div>
+
+        <ul class="row-list" id="app-list"></ul>
+        <p class="empty-state" id="app-empty" hidden></p>
+
+        <section aria-labelledby="questions-title" id="questions-section">
+            <h2 class="section-title" id="questions-title">Questions from volunteers</h2>
+            <div id="questions"></div>
+            <p class="empty-state" id="questions-empty" hidden>No questions yet</p>
+        </section>
+
+        <p class="sr-only" id="announce" role="status" aria-live="polite"></p>
+    </main>
+
+    <dialog class="dialog wide" id="dlg-review" aria-labelledby="review-name">
+        <div class="dialog-box">
+            <button type="button" class="dialog-close" aria-label="Close">&times;</button>
+            <div class="review-top">
+                <h2 id="review-name">Applicant</h2>
+                <p class="muted" id="review-role"></p>
+            </div>
+            <div class="review-grid">
+                <dl>
+                    <dt>Email</dt>
+                    <dd id="review-email"></dd>
+                    <dt>Skills suited for the role</dt>
+                    <dd>
+                        <p class="hint">Ticked skills are ones this role asks for.</p>
+                        <ul class="skill-list" id="review-skills"></ul>
+                        <p class="hint" id="review-missing" hidden></p>
+                    </dd>
+                    <dt>Selected date and time</dt>
+                    <dd id="review-slot"></dd>
+                    <dt>Age</dt>
+                    <dd id="review-age"></dd>
+                </dl>
+                <div class="review-photo" id="review-photo" aria-hidden="true"></div>
+            </div>
+            <div class="dialog-actions" id="review-actions"></div>
+        </div>
+    </dialog>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/org-applications.js"></script>
+</body>
+</html>

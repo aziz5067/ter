@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Explore - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main id="main">
+        <section class="banner" aria-label="Search for opportunities">
+            <a href="/" class="back-button" data-back="/">&#10094; Back</a>
+
+            <form class="search-bar" action="/filter.html" method="get" role="search">
+                <div class="search-field">
+                    <span aria-hidden="true">&#128269;</span>
+                    <input type="search" name="keyword" placeholder="Job title, keywords or organisations" aria-label="Job title, keywords or organisations">
+                </div>
+                <div class="search-field">
+                    <span aria-hidden="true">&#128205;</span>
+                    <input type="text" name="location" placeholder="City or postcode" aria-label="City or postcode">
+                </div>
+                <button type="submit">Find event</button>
+            </form>
+        </section>
+
+        <div class="wrap">
+            <!-- Only shown to logged-in volunteers: roles picked from their skills and saved roles -->
+            <section class="page-section" id="recommended" aria-labelledby="rec-title" hidden>
+                <h2 id="rec-title">Based on your interest:</h2>
+                <div class="card-grid" id="recommended-grid"></div>
+            </section>
+
+            <section class="page-section" aria-labelledby="cat-title">
+                <h2 id="cat-title">Explore categories</h2>
+                <div class="category-grid" id="category-grid"></div>
+            </section>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/explore.js"></script>
+</body>
+</html>

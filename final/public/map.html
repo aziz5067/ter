@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main id="main">
+        <div class="wrap">
+            <h1 class="results-title">Opportunities in Newcastle</h1>
+            <p class="muted">Pick a pin or a role in the list to see the details. Roles with no map pin are listed without a location on the map.</p>
+
+            <div class="map-page">
+                <div>
+                    <form class="map-search" role="search" id="map-search">
+                        <label class="sr-only" for="map-filter">Filter the list</label>
+                        <input type="search" id="map-filter" placeholder="Filter by role, organisation or area">
+                    </form>
+                    <section class="map-list" aria-label="Opportunities">
+                        <h2 id="map-count" role="status" aria-live="polite">Loading...</h2>
+                        <ul id="map-items"></ul>
+                    </section>
+                </div>
+                <div id="map" role="region" aria-label="Map of opportunities"></div>
+            </div>
+            <p class="error" id="map-error" role="alert"></p>
+        </div>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script type="module" src="/js/map.js"></script>
+</body>
+</html>

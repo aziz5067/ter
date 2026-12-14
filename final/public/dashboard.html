@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My dashboard - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main id="main" class="dash">
+        <div id="area-head"></div>
+
+        <div class="top-grid">
+            <div class="stack">
+                <section class="box" aria-labelledby="details-title">
+                    <h2 id="details-title">User details</h2>
+                    <p id="user-email"></p>
+                </section>
+                <section class="box" aria-labelledby="exp-title">
+                    <h2 id="exp-title">Experience</h2>
+                    <p id="user-skills"></p>
+                </section>
+            </div>
+
+            <section class="box box-achievements" aria-labelledby="ach-title">
+                <h2 id="ach-title">Achievements</h2>
+                <div class="medals" id="medals"></div>
+            </section>
+        </div>
+
+        <!-- Empty state: shown instead of the lists when there is no application history -->
+        <section id="no-history" hidden>
+            <h2 class="section-title">Your applications</h2>
+            <div class="empty-state">
+                <p>You have no application history</p>
+                <a href="/explore.html" class="btn">Explore</a>
+            </div>
+        </section>
+
+        <div id="history-sections" hidden>
+            <section aria-labelledby="up-title">
+                <h2 class="section-title" id="up-title">Upcoming shifts</h2>
+                <div id="upcoming"></div>
+            </section>
+
+            <section aria-labelledby="status-title">
+                <h2 class="section-title" id="status-title">Application status</h2>
+                <ul class="row-list" id="status-list"></ul>
+            </section>
+
+            <section aria-labelledby="hist-title">
+                <h2 class="section-title" id="hist-title">Your volunteer history</h2>
+                <ul class="row-list" id="history-list"></ul>
+            </section>
+        </div>
+
+        <section id="questions-section" aria-labelledby="q-title" hidden>
+            <h2 class="section-title" id="q-title">Your questions</h2>
+            <div id="questions"></div>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/dashboard.js"></script>
+</body>
+</html>

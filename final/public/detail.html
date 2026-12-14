@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opportunity - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main id="main" class="wrap detail">
+        <div class="top-row"><a href="/filter.html" class="back-button" data-back="/filter.html">&#10094; Back</a></div>
+
+        <div id="not-found" class="empty-note" hidden>
+            <p id="not-found-text">Sorry, this opportunity could not be found.</p>
+            <a href="/explore.html" class="btn">Explore opportunities</a>
+        </div>
+
+        <article id="detail" hidden>
+            <div id="status-notice" class="notice" role="status" hidden></div>
+
+            <img id="detail-image" class="detail-image" src="" alt="">
+
+            <div class="action-buttons" id="action-buttons">
+                <button type="button" class="action-button" id="save-button" aria-pressed="false">
+                    <span class="icon" id="save-heart" aria-hidden="true">&#9825;</span>
+                    <span id="save-text">Save opportunity</span>
+                </button>
+                <button type="button" class="action-button" id="ask-button">
+                    <span class="icon" aria-hidden="true">?</span> Ask a question
+                </button>
+            </div>
+
+            <div class="info-row">
+                <div class="info-text">
+                    <p class="organisation-name" id="detail-organisation"></p>
+                    <h1 id="detail-title"></h1>
+                    <p id="detail-description"></p>
+
+                    <div id="look-for-block">
+                        <h2>What we look for (helpful but not essential):</h2>
+                        <ul id="detail-look-for"></ul>
+                    </div>
+                </div>
+
+                <aside class="blue-box commitment-box">
+                    <h2>Commitment</h2>
+                    <ul id="detail-commitment"></ul>
+                    <div id="skills-block">
+                        <h2>Skills gained:</h2>
+                        <p class="small">(What skills you may gain at the end)</p>
+                        <ul id="detail-skills"></ul>
+                    </div>
+                </aside>
+            </div>
+
+            <p class="volunteering-type"><strong>Volunteering type:</strong> <span id="detail-type"></span></p>
+
+            <section class="blue-box availability-box" aria-labelledby="avail-title">
+                <div class="availability-left">
+                    <h2 id="avail-title">Availability:</h2>
+                    <div class="calendar">
+                        <div class="calendar-top">
+                            <button type="button" id="prev-month" aria-label="Previous month">&#8249;</button>
+                            <span id="month-name" aria-live="polite"></span>
+                            <button type="button" id="next-month" aria-label="Next month">&#8250;</button>
+                        </div>
+                        <div class="calendar-grid" id="calendar-grid"></div>
+                    </div>
+                    <p class="small">Highlighted days are available. Choose one to apply.</p>
+                </div>
+
+                <div class="availability-right">
+                    <h2>Spaces available:</h2>
+                    <p class="spaces" id="detail-places"></p>
+                    <p class="small">Deadline: <span id="detail-deadline"></span></p>
+                    <button type="button" class="btn" id="apply-button">Apply now</button>
+                    <p class="small" id="apply-note"></p>
+                </div>
+            </section>
+
+            <section class="location-section">
+                <p><strong>Location:</strong> <span id="detail-address"></span></p>
+                <div id="detail-map" hidden></div>
+                <p class="muted" id="no-map" hidden>A map isn't available for this address.</p>
+                <div class="contact">
+                    <p><strong>Email:</strong> <a id="detail-email" href="#"></a></p>
+                    <p><strong>Telephone:</strong> <span id="detail-telephone"></span></p>
+                </div>
+            </section>
+        </article>
+    </main>
+
+    <!-- Guests: register to apply or save -->
+    <dialog class="dialog" id="dlg-register" aria-labelledby="register-title">
+        <div class="dialog-box">
+            <button type="button" class="dialog-close" aria-label="Close">&times;</button>
+            <h2 id="register-title">Register now to apply</h2>
+            <p>You can look around as a guest, but you need an account to apply for, save or ask about a role.</p>
+            <div class="dialog-actions">
+                <a href="/signup.html" class="btn" id="register-signup">Sign up</a>
+                <a href="/login.html" class="btn btn-light" id="register-login">I already have an account</a>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Apply -->
+    <dialog class="dialog" id="dlg-apply" aria-labelledby="apply-title">
+        <div class="dialog-box">
+            <button type="button" class="dialog-close" aria-label="Close">&times;</button>
+            <h2 id="apply-title">Apply</h2>
+            <form id="apply-form" novalidate>
+                <fieldset class="field" data-field="slotId">
+                    <legend>Choose a time</legend>
+                    <div class="check-group" id="slot-options"></div>
+                </fieldset>
+                <div class="field field-check">
+                    <input type="checkbox" id="email-permission">
+                    <label for="email-permission">Send me email updates about this application (optional)</label>
+                </div>
+                <p class="form-banner" id="apply-error" role="alert" hidden></p>
+                <button type="submit" class="btn btn-full" id="submit-button">Submit application</button>
+            </form>
+        </div>
+    </dialog>
+
+    <!-- Confirmation -->
+    <dialog class="dialog" id="dlg-confirm" aria-labelledby="confirm-title">
+        <div class="dialog-box">
+            <button type="button" class="dialog-close" aria-label="Close">&times;</button>
+            <h2 id="confirm-title">Well done on applying!</h2>
+            <p>Your reference number is <strong id="reference"></strong>.</p>
+            <p class="muted">The organisation will review your application. You can follow its status on your dashboard.</p>
+            <div class="dialog-actions">
+                <a href="/dashboard.html" class="btn">View dashboard</a>
+            </div>
+        </div>
+    </dialog>
+
+    <!-- Ask a question -->
+    <dialog class="dialog" id="dlg-ask" aria-labelledby="ask-title">
+        <div class="dialog-box">
+            <button type="button" class="dialog-close" aria-label="Close">&times;</button>
+            <h2 id="ask-title">Ask a question</h2>
+            <p>Ask <strong id="ask-organisation"></strong> anything about this role. They will answer on your dashboard.</p>
+            <form id="ask-form" novalidate>
+                <div class="field">
+                    <label for="ask-text">Your question</label>
+                    <textarea id="ask-text" name="text" maxlength="500" placeholder="Type your question here"></textarea>
+                    <p class="counter" id="ask-counter" aria-hidden="true">500 characters left</p>
+                </div>
+                <p class="form-banner" id="ask-error" role="alert" hidden></p>
+                <button type="submit" class="btn btn-full">Send question</button>
+            </form>
+            <p class="hint">Prefer to call or email? <span id="ask-contact"></span></p>
+        </div>
+    </dialog>
+
+    <footer id="site-footer"></footer>
+
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script type="module" src="/js/detail.js"></script>
+</body>
+</html>

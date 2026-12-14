@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saved - Assist together</title>
+    <link rel="stylesheet" href="/css/site.css">
+</head>
+<body>
+    <header id="site-header"></header>
+
+    <main id="main" class="dash">
+        <div id="area-head"></div>
+
+        <section aria-labelledby="saves-title">
+            <h2 class="section-title" id="saves-title">Recent saves</h2>
+            <ul class="row-list" id="saved-list"></ul>
+            <div class="empty-state" id="saved-empty" hidden>
+                <p>You have no history of saved opportunities</p>
+                <a href="/explore.html" class="btn">Explore</a>
+            </div>
+        </section>
+
+        <section id="unavailable-section" aria-labelledby="unavail-title" hidden>
+            <h2 class="section-title" id="unavail-title">Unavailable</h2>
+            <ul class="row-list" id="unavailable-list"></ul>
+        </section>
+    </main>
+
+    <footer id="site-footer"></footer>
+
+    <script type="module" src="/js/saved.js"></script>
+</body>
+</html>
